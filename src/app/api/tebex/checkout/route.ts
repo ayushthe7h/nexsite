@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createCheckoutUrl } from "@/lib/tebex";
+import { getCurrentSiteSettings } from "@/lib/site-settings-server";
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,16}$/;
 
@@ -25,6 +26,13 @@ export async function POST(req: NextRequest) {
       { error: "Too many attempts — wait a minute and try again." },
       { status: 429 }
     );
+  }
+
+  // Store closed via the /panel "Store page" toggle - never trust the
+  // client to have hidden the buy buttons.
+  const settings = await getCurrentSiteSettings();
+  if (!settings.storeOpen) {
+    return NextResponse.json({ error: settings.storeClosedMessage }, { status: 403 });
   }
 
   let body: unknown;

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { StoreRanks } from "@/components/landing/StoreRanks";
 import { DiscordBanner } from "@/components/landing/DiscordBanner";
+import { StoreGate } from "@/components/landing/StoreGate";
 
 export const metadata: Metadata = {
   title: "Store & Ranks - VIP+, CORE, BOSS, GOD, NEX Memberships | NexCoreMC",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 export default function StorePage() {
   return (
+    <StoreGate>
     <div className="pt-32 pb-20 relative selection:bg-[#ff2e2e]/30 selection:text-white">
       {/* Page Header Banner */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-8">
@@ -47,5 +49,6 @@ export default function StorePage() {
         <DiscordBanner />
       </div>
     </div>
+    </StoreGate>
   );
 }

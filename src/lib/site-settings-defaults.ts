@@ -20,6 +20,11 @@ export interface SiteSettings {
 
   // Store & Perks
   storeLive: boolean;
+  // Whether /store is open to visitors. Separate from the (unused, legacy)
+  // storeLive flag above, whose saved value is already false on the live
+  // DB - reusing it would have closed the store the moment this shipped.
+  storeOpen: boolean;
+  storeClosedMessage: string;
   storeDiscountCode: string;
   storeDiscountPercent: number;
 
@@ -55,6 +60,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   topBannerLink: "https://discord.gg/nexcoremc",
 
   storeLive: false,
+  storeOpen: true,
+  storeClosedMessage: "The store is closed right now. Join our Discord to find out when it reopens.",
   storeDiscountCode: "LAUNCH20",
   storeDiscountPercent: 20,
 

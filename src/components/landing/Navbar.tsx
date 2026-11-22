@@ -48,7 +48,7 @@ export function Navbar() {
     { label: "Home", href: "/" },
     { label: "How to Join", href: "/how-to-join" },
     { label: "Features", href: "/features" },
-    { label: "Store", href: "/store" },
+    { label: "Store", href: "/store", badge: settings.storeOpen ? undefined : "Closed" },
     { label: "Vote", href: "/vote" },
     { label: "Team", href: "/staff" },
     { label: "Apply", href: "/apply", badge: settings.staffApplicationsOpen ? undefined : "Closed" },

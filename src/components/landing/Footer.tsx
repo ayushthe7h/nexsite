@@ -77,8 +77,11 @@ export function Footer() {
             <Link href="/features" className="hover:text-white transition-colors">
               Network features
             </Link>
-            <Link href="/store" className="hover:text-white transition-colors">
-              Store & ranks
+            <Link href="/store" className="hover:text-white transition-colors flex items-center gap-1.5">
+              <span>Store & ranks</span>
+              {!settings.storeOpen && (
+                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">Closed</span>
+              )}
             </Link>
             <Link href="/staff" className="hover:text-white transition-colors">
               Meet the team

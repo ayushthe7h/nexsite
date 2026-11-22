@@ -21,6 +21,7 @@ import {
   KeyRound,
   FileCheck2,
   ArrowRight,
+  ShoppingBag,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
@@ -358,6 +359,7 @@ export default function AdminPanelPage() {
     { id: "announcement", label: "Announcement", icon: <Megaphone className="w-4 h-4" /> },
     { id: "server-info", label: "Server info", icon: <Server className="w-4 h-4" /> },
     { id: "visual-fx", label: "Visual FX", icon: <Sparkles className="w-4 h-4" /> },
+    { id: "store", label: "Store", icon: <ShoppingBag className="w-4 h-4" /> },
     { id: "data", label: "Data", icon: <Database className="w-4 h-4" /> },
     { id: "staff-applications", label: "Staff Applications", icon: <FileCheck2 className="w-4 h-4" /> },
     { id: "security", label: "Security", icon: <KeyRound className="w-4 h-4" /> },
@@ -728,6 +730,36 @@ export default function AdminPanelPage() {
                 </div>
               </div>
             </SettingsCard>
+            {/* Store */}
+            <SettingsCard
+              id="store"
+              icon={<ShoppingBag className="w-4 h-4" />}
+              title="Store page"
+              subtitle="Open or close /store. When closed, visitors see a closed message and checkout is blocked."
+              action={
+                <PillSwitch
+                  on={siteSettings.storeOpen}
+                  label="Toggle store page"
+                  onToggle={() => {
+                    const next = !siteSettings.storeOpen;
+                    updateSiteSettings({ storeOpen: next });
+                    showToast(next ? "Store open" : "Store closed", next ? "/store is visible to everyone" : "/store now shows the closed message");
+                  }}
+                />
+              }
+            >
+              <div>
+                <label className="text-xs text-zinc-400 block mb-1.5">Message shown when the store is closed</label>
+                <input
+                  type="text"
+                  value={siteSettings.storeClosedMessage}
+                  onChange={(e) => updateSiteSettings({ storeClosedMessage: e.target.value })}
+                  placeholder="e.g. Store reopens this weekend!"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                />
+              </div>
+            </SettingsCard>
+
 
             {/* 5. Data */}
             <SettingsCard

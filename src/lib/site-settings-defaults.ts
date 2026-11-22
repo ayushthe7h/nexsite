@@ -32,6 +32,15 @@ export interface SiteSettings {
   // Visual FX
   fxConfetti: boolean;
   fxGlow: boolean;
+
+  // Staff Applications (/apply). Public fields only - the optional
+  // Discord webhook URL lives in an env var (STAFF_APPLICATIONS_WEBHOOK_URL)
+  // instead of here, because this whole object is served by the PUBLIC
+  // GET /api/settings and a webhook URL leaking would let anyone spam the
+  // staff Discord with fake embeds.
+  staffApplicationsOpen: boolean;
+  currentSeason: string;
+  closedMessage: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -56,6 +65,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   fxConfetti: true,
   fxGlow: true,
+
+  staffApplicationsOpen: true,
+  currentSeason: "Season 1",
+  closedMessage: "Staff applications are currently closed. Join our Discord to get notified when they open.",
 };
 
 // Merges any partial/unknown-shaped object (an older localStorage cache, a

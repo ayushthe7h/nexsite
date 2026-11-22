@@ -9,6 +9,7 @@ import { Menu, X, Copy, Check, ExternalLink } from "lucide-react";
 import { TopServerBar } from "./TopServerBar";
 import { LiveStatusBadge } from "./LiveStatusBadge";
 import { useToastNotification } from "./ToastContext";
+import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import confetti from "canvas-confetti";
 
 export function Navbar() {
@@ -16,6 +17,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const { showToast } = useToastNotification();
+  const { settings } = useSiteSettings();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -49,6 +51,7 @@ export function Navbar() {
     { label: "Store", href: "/store" },
     { label: "Vote", href: "/vote" },
     { label: "Team", href: "/staff" },
+    { label: "Apply", href: "/apply", badge: settings.staffApplicationsOpen ? undefined : "Closed" },
     { label: "Panel", href: "/panel", badge: "Staff" },
   ];
 

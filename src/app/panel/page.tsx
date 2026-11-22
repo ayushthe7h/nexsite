@@ -19,6 +19,8 @@ import {
   Check,
   MessageCircle,
   KeyRound,
+  FileCheck2,
+  ArrowRight,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
@@ -179,6 +181,33 @@ export default function AdminPanelPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saveError]);
 
+  // Staff Applications counters for the settings card below - fetched
+  // straight from the DB (not derived from siteSettings) so they're
+  // always accurate, not just whatever this browser last saw.
+  const [appStats, setAppStats] = useState<{
+    total: number;
+    pending: number;
+    accepted: number;
+    rejected: number;
+    on_hold: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated || !adminPasscode) return;
+    let cancelled = false;
+    fetch(`/api/apply/stats?season=${encodeURIComponent(siteSettings.currentSeason)}`, {
+      headers: { "x-staff-passcode": adminPasscode },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) setAppStats(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, adminPasscode, siteSettings.currentSeason]);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedAuth = localStorage.getItem("nexcore_panel_auth");
@@ -330,6 +359,7 @@ export default function AdminPanelPage() {
     { id: "server-info", label: "Server info", icon: <Server className="w-4 h-4" /> },
     { id: "visual-fx", label: "Visual FX", icon: <Sparkles className="w-4 h-4" /> },
     { id: "data", label: "Data", icon: <Database className="w-4 h-4" /> },
+    { id: "staff-applications", label: "Staff Applications", icon: <FileCheck2 className="w-4 h-4" /> },
     { id: "security", label: "Security", icon: <KeyRound className="w-4 h-4" /> },
   ];
 
@@ -731,7 +761,88 @@ export default function AdminPanelPage() {
               </div>
             </SettingsCard>
 
-            {/* 6. Security */}
+            {/* 6. Staff Applications */}
+            <SettingsCard
+              id="staff-applications"
+              icon={<FileCheck2 className="w-4 h-4" />}
+              title="Staff applications"
+              subtitle="Open or close the /apply form and jump into submissions."
+              action={
+                <Link
+                  href="/panel/applications"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white text-xs transition-colors"
+                >
+                  View applications
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              }
+            >
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <div className="min-w-0">
+                    <div className="text-white text-sm font-medium">Accept staff applications</div>
+                    <div className="text-zinc-500 text-xs mt-0.5">
+                      When off, /apply shows a closed message and new submissions are rejected.
+                    </div>
+                  </div>
+                  <PillSwitch
+                    on={siteSettings.staffApplicationsOpen}
+                    label="Toggle staff applications"
+                    onToggle={() => {
+                      const next = !siteSettings.staffApplicationsOpen;
+                      updateSiteSettings({ staffApplicationsOpen: next });
+                      showToast(
+                        next ? "Applications open" : "Applications closed",
+                        next ? "/apply is now accepting submissions" : "/apply now shows the closed message"
+                      );
+                    }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs text-zinc-400 block mb-1.5">Current season</label>
+                    <input
+                      type="text"
+                      value={siteSettings.currentSeason}
+                      onChange={(e) => updateSiteSettings({ currentSeason: e.target.value })}
+                      placeholder="e.g. Season 2"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-zinc-400 block mb-1.5">Closed message</label>
+                    <input
+                      type="text"
+                      value={siteSettings.closedMessage}
+                      onChange={(e) => updateSiteSettings({ closedMessage: e.target.value })}
+                      placeholder="Shown on /apply when applications are closed"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-xs text-zinc-500 mb-2">{siteSettings.currentSeason} submissions</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    {[
+                      { label: "Total", value: appStats?.total, tone: "text-white" },
+                      { label: "Pending", value: appStats?.pending, tone: "text-amber-400" },
+                      { label: "Accepted", value: appStats?.accepted, tone: "text-emerald-400" },
+                      { label: "Rejected", value: appStats?.rejected, tone: "text-red-400" },
+                      { label: "On hold", value: appStats?.on_hold, tone: "text-sky-400" },
+                    ].map((tile) => (
+                      <div key={tile.label} className="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3">
+                        <div className="text-zinc-500 text-[11px] mb-1">{tile.label}</div>
+                        <div className={`text-lg font-semibold ${tile.tone}`}>{tile.value ?? "—"}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SettingsCard>
+
+            {/* 7. Security */}
             <SettingsCard
               id="security"
               icon={<KeyRound className="w-4 h-4" />}

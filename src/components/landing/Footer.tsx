@@ -5,10 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Copy, Check, ExternalLink } from "lucide-react";
 import { useToastNotification } from "./ToastContext";
+import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
   const { showToast } = useToastNotification();
+  const { settings } = useSiteSettings();
 
   const handleCopy = () => {
     navigator.clipboard.writeText("nexcoremc.in");
@@ -80,6 +82,12 @@ export function Footer() {
             </Link>
             <Link href="/staff" className="hover:text-white transition-colors">
               Meet the team
+            </Link>
+            <Link href="/apply" className="hover:text-white transition-colors flex items-center gap-1.5">
+              <span>Apply for staff</span>
+              {!settings.staffApplicationsOpen && (
+                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">Closed</span>
+              )}
             </Link>
             <Link href="/panel" className="hover:text-white transition-colors">
               Staff control panel

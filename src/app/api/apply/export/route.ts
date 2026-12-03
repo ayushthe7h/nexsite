@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, isDbConfigured } from "@/lib/db";
+import { describeDbError } from "@/lib/db-errors";
 import { staffApplications } from "@/lib/schema";
 import { requireStaffPasscodeHeader } from "@/lib/require-staff";
 import { applicationOrderBy, parseApplicationFilters } from "@/lib/apply-query";
@@ -18,7 +19,6 @@ const COLUMNS = [
   "Minecraft IGN",
   "Age",
   "Platform",
-  "Position",
   "Modes",
   "Daily active hours",
   "Time slot",
@@ -59,7 +59,6 @@ function toCsvRow(app: typeof staffApplications.$inferSelect): string {
     app.minecraftIgn,
     app.age,
     app.platform,
-    app.position,
     Array.isArray(app.modes) ? (app.modes as string[]).join("; ") : "",
     app.dailyActiveHours,
     app.timeSlot,
@@ -119,7 +118,7 @@ export async function GET(req: NextRequest) {
         "Content-Disposition": `attachment; filename="${filename}"`,
       },
     });
-  } catch {
-    return NextResponse.json({ error: "Couldn't export applications — try again in a moment." }, { status: 502 });
+  } catch (err) {
+    return NextResponse.json({ error: describeDbError(err, "export applications") }, { status: 502 });
   }
 }

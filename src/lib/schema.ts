@@ -37,7 +37,6 @@ export const staffApplications = pgTable("staff_applications", {
   minecraftIgn: text("minecraft_ign").notNull(),
   age: integer("age").notNull(),
   platform: text("platform").notNull(), // java | bedrock | both
-  position: text("position").notNull(), // helper | moderator | builder | developer | media
   modes: jsonb("modes").notNull(), // string[]
   dailyActiveHours: text("daily_active_hours").notNull(), // "1-2" | "2-4" | "4-6" | "6+"
   timeSlot: text("time_slot").notNull(),

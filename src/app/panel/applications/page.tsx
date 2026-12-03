@@ -10,7 +10,6 @@ import { StaffGate } from "@/components/panel/StaffGate";
 import { PanelShell } from "@/components/panel/PanelShell";
 import {
   STATUS_OPTIONS,
-  POSITION_OPTIONS,
   PLATFORM_OPTIONS,
   HOURS_OPTIONS,
   formatApplicationId,
@@ -32,7 +31,6 @@ const STATUS_BADGE: Record<string, string> = {
 interface Filters {
   q: string;
   status: string;
-  position: string;
   platform: string;
   season: string;
   hours: string;
@@ -41,13 +39,12 @@ interface Filters {
   sort: "newest" | "oldest";
 }
 
-const EMPTY_FILTERS: Filters = { q: "", status: "", position: "", platform: "", season: "", hours: "", from: "", to: "", sort: "newest" };
+const EMPTY_FILTERS: Filters = { q: "", status: "", platform: "", season: "", hours: "", from: "", to: "", sort: "newest" };
 
 function buildParams(filters: Filters, extra: Record<string, string> = {}): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   if (filters.status) params.set("status", filters.status);
-  if (filters.position) params.set("position", filters.position);
   if (filters.platform) params.set("platform", filters.platform);
   if (filters.season) params.set("season", filters.season);
   if (filters.hours) params.set("hours", filters.hours);
@@ -81,7 +78,7 @@ function ApplicationsList() {
 
   useEffect(() => {
     setPage(1);
-  }, [filters.q, filters.status, filters.position, filters.platform, filters.season, filters.hours, filters.from, filters.to, filters.sort]);
+  }, [filters.q, filters.status, filters.platform, filters.season, filters.hours, filters.from, filters.to, filters.sort]);
 
   useEffect(() => {
     if (!adminPasscode) return;
@@ -181,18 +178,12 @@ function ApplicationsList() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           <FilterSelect
             value={filters.status}
             onChange={(v) => setFilters((f) => ({ ...f, status: v }))}
             placeholder="All statuses"
             options={STATUS_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-          />
-          <FilterSelect
-            value={filters.position}
-            onChange={(v) => setFilters((f) => ({ ...f, position: v }))}
-            placeholder="All positions"
-            options={POSITION_OPTIONS}
           />
           <FilterSelect
             value={filters.platform}
@@ -261,7 +252,6 @@ function ApplicationsList() {
               <span className="text-white text-sm font-medium shrink-0">{app.minecraftIgn}</span>
               <span className="text-zinc-500 text-xs shrink-0">@{app.discordUsername}</span>
               <span className="hidden sm:inline text-zinc-500 text-xs shrink-0">Age {app.age}</span>
-              <span className="hidden sm:inline text-zinc-500 text-xs shrink-0">{labelFor(POSITION_OPTIONS, app.position)}</span>
               <span className="hidden lg:inline text-zinc-500 text-xs shrink-0">{labelFor(PLATFORM_OPTIONS, app.platform)}</span>
               <span className="hidden lg:inline text-zinc-500 text-xs shrink-0">{labelFor(HOURS_OPTIONS, app.dailyActiveHours)}</span>
               <span className="ml-auto text-zinc-600 text-xs shrink-0">{new Date(app.createdAt).toLocaleDateString()}</span>

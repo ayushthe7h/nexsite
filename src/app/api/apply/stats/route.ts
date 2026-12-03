@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { getDb, isDbConfigured } from "@/lib/db";
+import { describeDbError } from "@/lib/db-errors";
 import { staffApplications } from "@/lib/schema";
 import { requireStaffPasscodeHeader } from "@/lib/require-staff";
 
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ total, ...counts });
-  } catch {
-    return NextResponse.json({ error: "Couldn't load stats — try again in a moment." }, { status: 502 });
+  } catch (err) {
+    return NextResponse.json({ error: describeDbError(err, "load stats") }, { status: 502 });
   }
 }

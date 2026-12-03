@@ -6,7 +6,6 @@
 // "use client", no browser-only APIs.
 
 export type Platform = "java" | "bedrock" | "both";
-export type Position = "helper" | "moderator" | "builder" | "developer" | "media";
 export type Mode = "survival" | "practice" | "bedwars" | "parkour" | "minigames";
 export type DailyActiveHours = "1-2" | "2-4" | "4-6" | "6+";
 export type Language = "hindi" | "english" | "other";
@@ -18,14 +17,6 @@ export const PLATFORM_OPTIONS: { value: Platform; label: string }[] = [
   { value: "java", label: "Java" },
   { value: "bedrock", label: "Bedrock" },
   { value: "both", label: "Both" },
-];
-
-export const POSITION_OPTIONS: { value: Position; label: string }[] = [
-  { value: "helper", label: "Helper" },
-  { value: "moderator", label: "Moderator" },
-  { value: "builder", label: "Builder" },
-  { value: "developer", label: "Developer" },
-  { value: "media", label: "Media" },
 ];
 
 export const MODE_OPTIONS: { value: Mode; label: string }[] = [
@@ -98,7 +89,6 @@ export const MAX_PARAGRAPH_LENGTH = 3000;
 export const MAX_SHORT_TEXT_LENGTH = 120;
 
 export const ALL_PLATFORMS = PLATFORM_OPTIONS.map((o) => o.value);
-export const ALL_POSITIONS = POSITION_OPTIONS.map((o) => o.value);
 export const ALL_MODES = MODE_OPTIONS.map((o) => o.value);
 export const ALL_HOURS = HOURS_OPTIONS.map((o) => o.value);
 export const ALL_LANGUAGES = LANGUAGE_OPTIONS.map((o) => o.value);
@@ -179,7 +169,6 @@ export interface ApplicationAnswers {
   minecraftIgn: string;
   age: number;
   platform: Platform;
-  position: Position;
   modes: Mode[];
   dailyActiveHours: DailyActiveHours;
   timeSlot: string;
@@ -206,7 +195,6 @@ export const EMPTY_ANSWERS: ApplicationAnswers = {
   minecraftIgn: "",
   age: 0,
   platform: "java",
-  position: "helper",
   modes: [],
   dailyActiveHours: "1-2",
   timeSlot: "",
@@ -252,9 +240,6 @@ export function validateApplicationAnswers(
   }
   if (typeof b.platform !== "string" || !(ALL_PLATFORMS as string[]).includes(b.platform)) {
     return { ok: false, error: "Pick a valid platform." };
-  }
-  if (typeof b.position !== "string" || !(ALL_POSITIONS as string[]).includes(b.position)) {
-    return { ok: false, error: "Pick a valid position." };
   }
   if (!isValidModes(b.modes)) {
     return { ok: false, error: "Pick at least one mode you play." };
@@ -306,7 +291,6 @@ export function validateApplicationAnswers(
       minecraftIgn: (b.minecraftIgn as string).trim(),
       age: b.age as number,
       platform: b.platform as Platform,
-      position: b.position as Position,
       modes: b.modes as Mode[],
       dailyActiveHours: b.dailyActiveHours as DailyActiveHours,
       timeSlot: (b.timeSlot as string).trim(),

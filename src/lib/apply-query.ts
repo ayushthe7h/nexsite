@@ -7,7 +7,6 @@ import { staffApplications } from "@/lib/schema";
 import {
   ALL_HOURS,
   ALL_PLATFORMS,
-  ALL_POSITIONS,
   ALL_STATUSES,
   parseApplicationId,
 } from "@/lib/staff-application-questions";
@@ -31,11 +30,6 @@ export function parseApplicationFilters(params: URLSearchParams): ParsedApplicat
   const status = params.get("status");
   if (status && (ALL_STATUSES as string[]).includes(status)) {
     conditions.push(eq(staffApplications.status, status));
-  }
-
-  const position = params.get("position");
-  if (position && (ALL_POSITIONS as string[]).includes(position)) {
-    conditions.push(eq(staffApplications.position, position));
   }
 
   const platform = params.get("platform");

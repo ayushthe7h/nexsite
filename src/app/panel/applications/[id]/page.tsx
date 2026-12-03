@@ -24,7 +24,6 @@ import { PanelShell } from "@/components/panel/PanelShell";
 import {
   STATUS_OPTIONS,
   PLATFORM_OPTIONS,
-  POSITION_OPTIONS,
   MODE_OPTIONS,
   HOURS_OPTIONS,
   LANGUAGE_OPTIONS,
@@ -314,7 +313,6 @@ function ApplicationDetail() {
             <AnswerRow label="Minecraft IGN" value={app.minecraftIgn} />
             <AnswerRow label="Age" value={app.age} />
             <AnswerRow label="Platform" value={labelFor(PLATFORM_OPTIONS, app.platform)} />
-            <AnswerRow label="Position applying for" value={labelFor(POSITION_OPTIONS, app.position)} />
             <AnswerRow label="Modes" value={((app.modes as string[]) ?? []).map((m) => labelFor(MODE_OPTIONS, m)).join(", ")} />
             <AnswerRow label="Daily active hours" value={labelFor(HOURS_OPTIONS, app.dailyActiveHours)} />
             <AnswerRow label="Available time slot" value={app.timeSlot} />

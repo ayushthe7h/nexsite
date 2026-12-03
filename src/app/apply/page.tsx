@@ -21,7 +21,6 @@ import {
   APPLICATION_GUIDELINES,
   STEP_TITLES,
   PLATFORM_OPTIONS,
-  POSITION_OPTIONS,
   MODE_OPTIONS,
   HOURS_OPTIONS,
   LANGUAGE_OPTIONS,
@@ -424,11 +423,6 @@ function Step1({ answers, update, errors }: StepProps) {
       </div>
 
       <div>
-        <FieldLabel>Position applying for</FieldLabel>
-        <SelectInput options={POSITION_OPTIONS} value={answers.position} onChange={(v) => update("position", v as ApplicationAnswers["position"])} />
-      </div>
-
-      <div>
         <FieldLabel>Modes you play most</FieldLabel>
         <PillCheckboxGroup options={MODE_OPTIONS} value={answers.modes} onChange={(v) => update("modes", v as ApplicationAnswers["modes"])} error={!!errors.modes} />
         <FieldError message={errors.modes} />
@@ -636,7 +630,6 @@ function ReviewScreen({
         <ReviewRow label="Minecraft IGN" value={answers.minecraftIgn} />
         <ReviewRow label="Age" value={answers.age} />
         <ReviewRow label="Platform" value={labelFor(PLATFORM_OPTIONS, answers.platform)} />
-        <ReviewRow label="Position applying for" value={labelFor(POSITION_OPTIONS, answers.position)} />
         <ReviewRow label="Modes" value={answers.modes.map((m) => labelFor(MODE_OPTIONS, m)).join(", ")} />
         <ReviewRow label="Daily active hours" value={labelFor(HOURS_OPTIONS, answers.dailyActiveHours)} />
         <ReviewRow label="Available time slot" value={answers.timeSlot} />

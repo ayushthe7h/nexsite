@@ -6,7 +6,7 @@
 // Discord webhook URL lets anyone post arbitrary embeds into the staff
 // server. Same "works with zero config" philosophy as DATABASE_URL - if
 // it's unset, these calls are silent no-ops.
-import { formatApplicationId, labelFor, POSITION_OPTIONS, STATUS_OPTIONS } from "@/lib/staff-application-questions";
+import { formatApplicationId, labelFor, STATUS_OPTIONS } from "@/lib/staff-application-questions";
 import type { staffApplications } from "@/lib/schema";
 
 type ApplicationRow = typeof staffApplications.$inferSelect;
@@ -43,7 +43,6 @@ export async function notifyNewApplication(app: ApplicationRow, siteOrigin: stri
     fields: [
       { name: "Minecraft IGN", value: app.minecraftIgn, inline: true },
       { name: "Discord", value: app.discordUsername, inline: true },
-      { name: "Position", value: labelFor(POSITION_OPTIONS, app.position), inline: true },
       { name: "Season", value: app.season, inline: true },
     ],
     url: `${siteOrigin}/panel/applications/${app.id}`,

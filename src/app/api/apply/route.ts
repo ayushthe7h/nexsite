@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, sql } from "drizzle-orm";
 import { getDb, isDbConfigured } from "@/lib/db";
+import { describeDbError } from "@/lib/db-errors";
 import { staffApplications } from "@/lib/schema";
 import { getCurrentSiteSettings } from "@/lib/site-settings-server";
 import { requireStaffPasscodeHeader } from "@/lib/require-staff";
@@ -105,8 +106,8 @@ export async function POST(req: NextRequest) {
     notifyNewApplication(inserted, req.nextUrl.origin).catch(() => {});
 
     return NextResponse.json({ ok: true, applicationId: formatApplicationId(inserted.id) });
-  } catch {
-    return NextResponse.json({ error: "Couldn't submit your application — try again in a moment." }, { status: 502 });
+  } catch (err) {
+    return NextResponse.json({ error: describeDbError(err, "submit your application") }, { status: 502 });
   }
 }
 
@@ -152,7 +153,7 @@ export async function GET(req: NextRequest) {
       page,
       pageSize,
     });
-  } catch {
-    return NextResponse.json({ error: "Couldn't load applications — try again in a moment." }, { status: 502 });
+  } catch (err) {
+    return NextResponse.json({ error: describeDbError(err, "load applications") }, { status: 502 });
   }
 }

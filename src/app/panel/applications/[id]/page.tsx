@@ -133,7 +133,14 @@ function ApplicationDetail() {
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setApp(data.application);
-        showToast("Status updated", `${formatApplicationId(app.id)} is now ${labelFor(STATUS_OPTIONS, status)}.`);
+        const dm = data.application?.dmStatus as string | null | undefined;
+        if (status === "accepted" && dm === "sent") {
+          showToast("Accepted — DM sent", "The bot messaged them on Discord.");
+        } else if (status === "accepted" && dm?.startsWith("failed")) {
+          showToast("Accepted — DM couldn't be sent", dm.replace(/^failed:\s*/, "") + ". Message them yourself.");
+        } else {
+          showToast("Status updated", `${formatApplicationId(app.id)} is now ${labelFor(STATUS_OPTIONS, status)}.`);
+        }
       } else {
         showToast("Couldn't update status", data.error || "Try again.");
       }
@@ -269,6 +276,17 @@ function ApplicationDetail() {
             ) : (
               "Not yet reviewed"
             )}
+            <div className="mt-1">
+              {!app.discordUserId ? (
+                <span className="text-zinc-600">Submitted before Discord login — no bot DM possible.</span>
+              ) : app.dmStatus === "sent" ? (
+                <span className="text-emerald-400">Approval DM sent on Discord ✓</span>
+              ) : app.dmStatus ? (
+                <span className="text-amber-400">Approval DM failed ({app.dmStatus.replace(/^failed:\s*/, "")}) — message them yourself.</span>
+              ) : (
+                <span className="text-zinc-600">Logged in with Discord · bot will DM them when accepted.</span>
+              )}
+            </div>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-zinc-500">Reviewing as</span>

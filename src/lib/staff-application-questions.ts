@@ -222,14 +222,19 @@ export const EMPTY_ANSWERS: ApplicationAnswers = {
 // own (friendlier, incremental) validation can't drift from what the
 // server actually enforces.
 export function validateApplicationAnswers(
-  body: unknown
+  body: unknown,
+  // When the applicant signed in with Discord, their username comes from
+  // Discord itself (trusted) instead of whatever the form sent.
+  opts: { trustedDiscordUsername?: string } = {}
 ): { ok: true; data: ApplicationAnswers } | { ok: false; error: string } {
   if (typeof body !== "object" || body === null) {
     return { ok: false, error: "Invalid submission." };
   }
   const b = body as Record<string, unknown>;
 
-  if (typeof b.discordUsername !== "string" || !isValidDiscordUsername(b.discordUsername)) {
+  if (opts.trustedDiscordUsername) {
+    b.discordUsername = opts.trustedDiscordUsername;
+  } else if (typeof b.discordUsername !== "string" || !isValidDiscordUsername(b.discordUsername)) {
     return { ok: false, error: "That doesn't look like a valid Discord username." };
   }
   if (typeof b.minecraftIgn !== "string" || !isValidIgn(b.minecraftIgn)) {
@@ -287,7 +292,7 @@ export function validateApplicationAnswers(
   return {
     ok: true,
     data: {
-      discordUsername: (b.discordUsername as string).trim().toLowerCase(),
+      discordUsername: (b.discordUsername as string).trim().toLowerCase().slice(0, 64),
       minecraftIgn: (b.minecraftIgn as string).trim(),
       age: b.age as number,
       platform: b.platform as Platform,

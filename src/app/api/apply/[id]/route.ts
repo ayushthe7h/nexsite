@@ -6,6 +6,7 @@ import { verifyPasscode } from "@/lib/admin-auth";
 import { requireStaffPasscodeHeader } from "@/lib/require-staff";
 import { ALL_STATUSES } from "@/lib/staff-application-questions";
 import { notifyStatusChange } from "@/lib/discord-webhook";
+import { sendApprovalDm } from "@/lib/discord-dm";
 
 function parseId(raw: string): number | null {
   const n = Number(raw);
@@ -121,6 +122,22 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
 
     notifyStatusChange(updated, req.nextUrl.origin).catch(() => {});
+
+    // Approved -> the NexCoreMC bot DMs the applicant (once - re-accepting
+    // an already-notified application doesn't DM them again).
+    if (updated.status === "accepted" && updated.discordUserId && updated.dmStatus !== "sent") {
+      const dmStatus = await sendApprovalDm(updated.discordUserId, {
+        ign: updated.minecraftIgn,
+        season: updated.season,
+        siteOrigin: req.nextUrl.origin,
+      });
+      const [withDm] = await db
+        .update(staffApplications)
+        .set({ dmStatus })
+        .where(eq(staffApplications.id, id))
+        .returning();
+      return NextResponse.json({ application: withDm ?? { ...updated, dmStatus } });
+    }
 
     return NextResponse.json({ application: updated });
   } catch {

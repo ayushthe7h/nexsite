@@ -34,6 +34,10 @@ export const staffApplications = pgTable("staff_applications", {
 
   // Step 1 - Basic Info
   discordUsername: text("discord_username").notNull(),
+  // Discord account id from "Login with Discord" (null for applications
+  // submitted before login existed). Used for "My Applications" and for
+  // the bot's approval DM.
+  discordUserId: text("discord_user_id"),
   minecraftIgn: text("minecraft_ign").notNull(),
   age: integer("age").notNull(),
   platform: text("platform").notNull(), // java | bedrock | both
@@ -68,6 +72,9 @@ export const staffApplications = pgTable("staff_applications", {
   // duplicate-season checks without keeping a readable IP log.
   ipHash: text("ip_hash").notNull(),
   userAgent: text("user_agent"),
+
+  // Result of the approval DM: "sent", or "failed: <reason>".
+  dmStatus: text("dm_status"),
 
   reviewedBy: text("reviewed_by"),
   reviewedAt: timestamp("reviewed_at", { withTimezone: true }),

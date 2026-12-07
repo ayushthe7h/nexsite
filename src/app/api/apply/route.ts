@@ -9,6 +9,7 @@ import { applicationOrderBy, parseApplicationFilters } from "@/lib/apply-query";
 import { getClientIp, hashIp } from "@/lib/ip-hash";
 import { formatApplicationId, validateApplicationAnswers } from "@/lib/staff-application-questions";
 import { notifyNewApplication } from "@/lib/discord-webhook";
+import { getSession, isDiscordAuthConfigured } from "@/lib/discord-auth";
 
 // Same in-memory speed-bump pattern as the other staff-facing endpoints
 // (src/app/api/settings/route.ts, src/app/api/tebex/checkout/route.ts) -
@@ -63,7 +64,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: settings.closedMessage }, { status: 403 });
   }
 
-  const result = validateApplicationAnswers(body);
+  // Applicants must be signed in with Discord (when login is set up) - the
+  // username is taken from their Discord account, not the form.
+  const session = getSession(req);
+  if (isDiscordAuthConfigured() && !session) {
+    return NextResponse.json({ error: "Please log in with Discord before applying." }, { status: 401 });
+  }
+
+  const result = validateApplicationAnswers(body, { trustedDiscordUsername: session?.username });
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
@@ -72,15 +80,17 @@ export async function POST(req: NextRequest) {
   try {
     const db = getDb()!;
 
-    // Block a second application from the same Discord username OR IGN
-    // in the same season.
+    // Block a second application from the same Discord account/username
+    // OR IGN in the same season.
     const dup = await db
       .select({ id: staffApplications.id })
       .from(staffApplications)
       .where(
         and(
           eq(staffApplications.season, settings.currentSeason),
-          sql`(${staffApplications.discordUsername} = ${data.discordUsername} OR lower(${staffApplications.minecraftIgn}) = ${data.minecraftIgn.toLowerCase()})`
+          session
+            ? sql`(${staffApplications.discordUserId} = ${session.id} OR ${staffApplications.discordUsername} = ${data.discordUsername} OR lower(${staffApplications.minecraftIgn}) = ${data.minecraftIgn.toLowerCase()})`
+            : sql`(${staffApplications.discordUsername} = ${data.discordUsername} OR lower(${staffApplications.minecraftIgn}) = ${data.minecraftIgn.toLowerCase()})`
         )
       )
       .limit(1);
@@ -98,6 +108,7 @@ export async function POST(req: NextRequest) {
         season: settings.currentSeason,
         status: "pending",
         ...data,
+        discordUserId: session?.id ?? null,
         ipHash: hashIp(ip),
         userAgent: req.headers.get("user-agent") || null,
       })

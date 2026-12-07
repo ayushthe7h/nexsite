@@ -13,10 +13,12 @@ import {
   PartyPopper,
   Lock,
   Users,
+  FileText,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
 import confetti from "canvas-confetti";
+import { useDiscordUser, DiscordLoginCard, AccountBar, type DiscordUser } from "@/components/apply/DiscordAuth";
 import {
   APPLICATION_GUIDELINES,
   STEP_TITLES,
@@ -70,6 +72,26 @@ export default function ApplyPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [applicationId, setApplicationId] = useState("");
+  const auth = useDiscordUser();
+  // This season's application by the signed-in user, if they already sent
+  // one - then they see "already applied" instead of a second form.
+  const [existingApp, setExistingApp] = useState<{ applicationId: string } | null>(null);
+
+  useEffect(() => {
+    if (!auth.user) return;
+    let cancelled = false;
+    fetch("/api/apply/mine", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.applications) return;
+        const current = (data.applications as { season: string; applicationId: string }[]).find((a) => a.season === settings.currentSeason);
+        setExistingApp(current ? { applicationId: current.applicationId } : null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [auth.user, settings.currentSeason]);
 
   // Load any in-progress draft, scoped to the current season so a draft
   // from a previous season (or before a reset) never silently reappears.
@@ -108,7 +130,7 @@ export default function ApplyPage() {
   function validateStep(n: number): Errors {
     const e: Errors = {};
     if (n === 0) {
-      if (!isValidDiscordUsername(answers.discordUsername)) e.discordUsername = "Enter a valid Discord username.";
+      if (!auth.user && !isValidDiscordUsername(answers.discordUsername)) e.discordUsername = "Enter a valid Discord username.";
       if (!isValidIgn(answers.minecraftIgn)) e.minecraftIgn = 'Must be 3-16 characters (a leading "." is fine for Bedrock names).';
       if (!isValidAge(Number(answers.age))) e.age = "Age must be between 10 and 60.";
       if (!answers.modes.length) e.modes = "Pick at least one mode.";
@@ -168,7 +190,12 @@ export default function ApplyPage() {
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, age: Number(answers.age), website: honeypot }),
+        body: JSON.stringify({
+          ...answers,
+          discordUsername: auth.user?.username ?? answers.discordUsername,
+          age: Number(answers.age),
+          website: honeypot,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -199,7 +226,26 @@ export default function ApplyPage() {
   }
 
   if (step === 5) {
-    return <SuccessScreen applicationId={applicationId} discordUrl={settings.discordUrl} />;
+    return <SuccessScreen applicationId={applicationId} discordUrl={settings.discordUrl} signedIn={!!auth.user} />;
+  }
+
+  if (!hydrated || auth.loading) {
+    return <div className="pt-32 pb-24 min-h-[85vh] bg-nx-page" />;
+  }
+
+  // Login with Discord first (once the site has Discord login set up).
+  if (auth.configured && !auth.user) {
+    return (
+      <DiscordLoginCard
+        next="/apply"
+        title="Log in to apply"
+        message={`Staff applications for ${settings.currentSeason} are open. Log in with your Discord account to start your application — we'll use it to keep you updated on your status.`}
+      />
+    );
+  }
+
+  if (auth.user && existingApp) {
+    return <AlreadyAppliedCard applicationId={existingApp.applicationId} season={settings.currentSeason} />;
   }
 
   return (
@@ -219,13 +265,15 @@ export default function ApplyPage() {
           <p className="text-zinc-500 text-sm sm:text-base">#1 Survival experience with more features</p>
         </div>
 
+        {auth.user && <AccountBar user={auth.user} onLogout={auth.logout} />}
+
         {step === 0 && <GuidelinesCard />}
         {step <= 3 && <Stepper step={step} />}
 
         <AnimatePresence mode="wait">
           {step === 0 && (
             <StepShell key="step-0">
-              <Step1 answers={answers} update={update} errors={errors} />
+              <Step1 answers={answers} update={update} errors={errors} discordUser={auth.user} />
             </StepShell>
           )}
           {step === 1 && (
@@ -246,7 +294,7 @@ export default function ApplyPage() {
           {step === 4 && (
             <StepShell key="step-4">
               <ReviewScreen
-                answers={answers}
+                answers={auth.user ? { ...answers, discordUsername: auth.user.username } : answers}
                 onEdit={(n) => setStep(n)}
                 onBack={() => setStep(3)}
                 onSubmit={handleSubmit}
@@ -380,18 +428,29 @@ interface StepProps {
 // Step 1 — Basic Info (questions 1-10)
 // ===========================================================================
 
-function Step1({ answers, update, errors }: StepProps) {
+function Step1({ answers, update, errors, discordUser }: StepProps & { discordUser: DiscordUser | null }) {
   return (
     <Card className="space-y-6">
       <div>
         <FieldLabel>Discord username</FieldLabel>
-        <TextInput
-          value={answers.discordUsername}
-          onChange={(v) => update("discordUsername", v)}
-          placeholder="e.g. nexcore_fan"
-          error={!!errors.discordUsername}
-        />
-        <FieldError message={errors.discordUsername} />
+        {discordUser ? (
+          <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.02] border border-white/10 text-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={discordUser.avatarUrl} alt="" width={20} height={20} className="w-5 h-5 rounded-full" />
+            <span className="text-white">{discordUser.username}</span>
+            <span className="ml-auto text-[11px] text-zinc-500">From your Discord login</span>
+          </div>
+        ) : (
+          <>
+            <TextInput
+              value={answers.discordUsername}
+              onChange={(v) => update("discordUsername", v)}
+              placeholder="e.g. nexcore_fan"
+              error={!!errors.discordUsername}
+            />
+            <FieldError message={errors.discordUsername} />
+          </>
+        )}
       </div>
 
       <div>
@@ -691,7 +750,7 @@ function ReviewScreen({
 // Success screen
 // ===========================================================================
 
-function SuccessScreen({ applicationId, discordUrl }: { applicationId: string; discordUrl: string }) {
+function SuccessScreen({ applicationId, discordUrl, signedIn }: { applicationId: string; discordUrl: string; signedIn: boolean }) {
   return (
     <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
       <motion.div
@@ -718,6 +777,15 @@ function SuccessScreen({ applicationId, discordUrl }: { applicationId: string; d
         )}
 
         <div className="flex flex-col gap-2.5">
+          {signedIn && (
+            <Link
+              href="/apply/my"
+              className="w-full py-3 rounded-xl bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              Track my application
+            </Link>
+          )}
           <a
             href={discordUrl}
             target="_blank"
@@ -734,6 +802,37 @@ function SuccessScreen({ applicationId, discordUrl }: { applicationId: string; d
             Back to homepage
           </Link>
         </div>
+      </motion.div>
+    </div>
+  );
+}
+
+// ===========================================================================
+// Already applied this season
+// ===========================================================================
+
+function AlreadyAppliedCard({ applicationId, season }: { applicationId: string; season: string }) {
+  return (
+    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md p-8 rounded-2xl bg-nx-panel border border-white/10 relative overflow-hidden text-center"
+      >
+        <div className="w-14 h-14 rounded-2xl bg-nx-brand/10 border border-nx-brand/25 flex items-center justify-center mx-auto mb-5 text-nx-brand-2">
+          <FileText className="w-6 h-6" />
+        </div>
+        <h1 className="text-white text-xl font-semibold mb-2">You&apos;ve already applied</h1>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-5">
+          Your {season} application <span className="font-mono text-white">{applicationId}</span> is with our staff. You can follow its progress on your applications page.
+        </p>
+        <Link
+          href="/apply/my"
+          className="w-full py-3 rounded-xl bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+        >
+          Track my application
+        </Link>
       </motion.div>
     </div>
   );

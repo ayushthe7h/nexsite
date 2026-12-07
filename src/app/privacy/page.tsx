@@ -21,17 +21,17 @@ export default function PrivacyPage() {
               <span>Home</span>
             </Link>
             <span className="text-zinc-600">/</span>
-            <span className="text-[#ff4545] font-semibold">Privacy Policy</span>
+            <span className="text-nx-brand-2 font-semibold">Privacy Policy</span>
           </div>
 
           {/* Header */}
           <div className="text-center mb-12">
-            <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+            <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
               <Shield className="w-3.5 h-3.5" />
               <span>Legal & data protection</span>
             </div>
             <h1 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-              Privacy<br /><span className="text-[#ff4545]">policy</span>
+              Privacy<br /><span className="text-nx-brand-2">policy</span>
             </h1>
             <p className="text-zinc-400 text-sm font-mono">
               Effective Date: October 9, 2026 | Last Updated: October 2026
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           </div>
 
           {/* Content Card */}
-          <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-8 sm:p-12 space-y-10 text-zinc-300 text-sm sm:text-base leading-relaxed">
+          <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-8 sm:p-12 space-y-10 text-zinc-300 text-sm sm:text-base leading-relaxed">
             <section className="space-y-3">
               <h2 className="text-xl font-bold font-heading text-white pb-2 border-b border-white/10 flex items-center gap-2">
                 <span>1. Introduction</span>
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
                 2. Information We Collect
               </h2>
               <p>We only collect the minimum amount of data required to operate and secure the server:</p>
-              <ul className="space-y-2 pl-4 list-disc marker:text-[#ff2e2e]">
+              <ul className="space-y-2 pl-4 list-disc marker:text-nx-brand">
                 <li><strong className="text-white">Minecraft Account Information:</strong> Your in-game username (IGN), unique Minecraft UUID, skin assets, and in-game statistics (player level, economy balance, game mode achievements).</li>
                 <li><strong className="text-white">Connection & Network Logs:</strong> IP address, connection timestamps, and protocol handshake data used strictly for DDoS mitigation, firewall routing, and automated anti-cheat heuristic verification.</li>
                 <li><strong className="text-white">Community & Support Data:</strong> Discord username and snowflake ID when opening support tickets or claiming store perks through our Discord server.</li>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
                 3. How We Use Your Information
               </h2>
               <p>The information we collect is used strictly for the following purposes:</p>
-              <ul className="space-y-2 pl-4 list-disc marker:text-[#ff2e2e]">
+              <ul className="space-y-2 pl-4 list-disc marker:text-nx-brand">
                 <li>Authorizing account access and preserving player inventory, land claims, and statistics.</li>
                 <li>Enforcing network rules, maintaining anti-cheat heuristics, and preventing unauthorized exploits.</li>
                 <li>Delivering purchased in-game perks, permissions, and rank titles.</li>
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
                 5. Third-Party Integrations
               </h2>
               <p>Our platform interacts with select third-party services essential for multiplayer functionality:</p>
-              <ul className="space-y-2 pl-4 list-disc marker:text-[#ff2e2e]">
+              <ul className="space-y-2 pl-4 list-disc marker:text-nx-brand">
                 <li><strong className="text-white">Mojang / Microsoft Authentication:</strong> Used to verify legitimate Minecraft licenses and retrieve player UUIDs.</li>
                 <li><strong className="text-white">Discord API:</strong> Used for community communications, ticket support, and community announcements.</li>
                 <li><strong className="text-white">Public Status APIs (mcstatus.io / mcsrvstat.us):</strong> Used to fetch real-time public player count statistics.</li>
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
                   href="https://discord.gg/nexcoremc"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#ff2e2e] hover:underline font-medium"
+                  className="text-nx-brand hover:underline font-medium"
                 >
                   discord.gg/nexcoremc
                 </a>.

@@ -20,7 +20,7 @@ export function DiscordBanner() {
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="rounded-3xl relative bg-[#111114]/90 border border-white/[0.08] p-8 sm:p-12 lg:p-16 overflow-hidden"
+          className="rounded-3xl relative bg-nx-panel/90 border border-white/[0.08] p-8 sm:p-12 lg:p-16 overflow-hidden"
         >
           {/* Ambient Glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#5865f2]/15 blur-[120px] rounded-full pointer-events-none" />
@@ -65,7 +65,7 @@ export function DiscordBanner() {
 
             {/* Right Interactive Mockup / Stats Card */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6 sm:p-7">
+              <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6 sm:p-7">
                 <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                   <div className="flex items-center gap-3">
                     <div className="rounded-full w-10 h-10 bg-[#5865f2] flex items-center justify-center text-white font-heading font-bold text-sm">
@@ -92,7 +92,7 @@ export function DiscordBanner() {
                     <span>Direct 1-on-1 staff ticket resolution</span>
                   </div>
                   <div className="rounded-xl p-3.5 bg-white/[0.04] border border-white/[0.08] flex items-center gap-3">
-                    <Users className="w-4 h-4 text-[#ff2e2e] shrink-0" />
+                    <Users className="w-4 h-4 text-nx-brand shrink-0" />
                     <span>LFG matchmaking lobbies & tournament scrims</span>
                   </div>
                 </div>

@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Copy, Check, ExternalLink } from "lucide-react";
 import { TopServerBar } from "./TopServerBar";
 import { LiveStatusBadge } from "./LiveStatusBadge";
+import { ThemeToggle } from "./ThemeToggle";
 import { useToastNotification } from "./ToastContext";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import confetti from "canvas-confetti";
@@ -46,13 +47,10 @@ export function Navbar() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "How to Join", href: "/how-to-join" },
     { label: "Features", href: "/features" },
     { label: "Store", href: "/store", badge: settings.storeOpen ? undefined : "Closed" },
-    { label: "Vote", href: "/vote" },
     { label: "Team", href: "/staff" },
     { label: "Apply", href: "/apply", badge: settings.staffApplicationsOpen ? undefined : "Closed" },
-    { label: "Panel", href: "/panel", badge: "Staff" },
   ];
 
   return (
@@ -69,8 +67,8 @@ export function Navbar() {
       <div
         className={`w-full h-[68px] sm:h-[72px] transition-all duration-300 border-b ${
           isScrolled
-            ? "bg-[#09090b]/97 border-white/[0.08]"
-            : "bg-[#09090b]/90 border-white/[0.04]"
+            ? "bg-nx-page/97 border-white/[0.08]"
+            : "bg-nx-page/90 border-white/[0.04]"
         }`}
       >
         <div className="max-w-[1240px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
@@ -92,7 +90,7 @@ export function Navbar() {
             </motion.div>
             <div className="flex flex-col">
               <span className="font-['Chakra_Petch'] text-xl font-bold tracking-tight text-white leading-none">
-                NEXCORE<span className="text-[#ff2e2e]">MC</span>
+                NEXCORE<span className="text-nx-brand">MC</span>
               </span>
               <span className="text-[10px] tracking-wide text-zinc-500">
                 India Network
@@ -116,7 +114,7 @@ export function Navbar() {
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">
+                    <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-nx-brand/15 text-nx-brand-2">
                       {item.badge}
                     </span>
                   )}
@@ -136,12 +134,13 @@ export function Navbar() {
 
           {/* Right Actions: Live Status Badge + Copy IP Button */}
           <div className="hidden sm:flex items-center gap-3">
+            <ThemeToggle />
             <LiveStatusBadge compact />
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={handleCopyIP}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer transition-colors"
             >
               {copied ? (
                 <>
@@ -159,6 +158,7 @@ export function Navbar() {
 
           {/* Mobile Hamburger Button */}
           <div className="flex sm:hidden items-center gap-2">
+            <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white transition-colors"
@@ -178,7 +178,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "calc(100vh - 110px)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
-            className="fixed inset-x-0 top-[108px] bg-[#09090b]/98 border-t border-white/[0.08] p-6 flex flex-col justify-between overflow-y-auto lg:hidden z-50"
+            className="fixed inset-x-0 top-[108px] bg-nx-page/98 border-t border-white/[0.08] p-6 flex flex-col justify-between overflow-y-auto lg:hidden z-50"
           >
             <div className="flex flex-col gap-2">
               <div className="mb-2">
@@ -194,13 +194,13 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-4 py-3 text-sm transition-colors flex items-center justify-between border ${
                       isActive
-                        ? "bg-[#ff2e2e]/10 border-[#ff2e2e]/30 text-white"
+                        ? "bg-nx-brand/10 border-nx-brand/30 text-white"
                         : "bg-white/[0.03] border-white/10 text-zinc-300 hover:text-white"
                     }`}
                   >
                     <span>{link.label}</span>
                     {link.badge && (
-                      <span className="rounded-full text-[10px] font-medium px-2 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">
+                      <span className="rounded-full text-[10px] font-medium px-2 py-0.5 bg-nx-brand/15 text-nx-brand-2">
                         {link.badge}
                       </span>
                     )}
@@ -227,7 +227,7 @@ export function Navbar() {
             <div className="pt-6 border-t border-white/10 flex flex-col gap-3">
               <button
                 onClick={handleCopyIP}
-                className="w-full py-3.5 rounded-xl bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full py-3.5 rounded-xl bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Copy className="w-4 h-4" />
                 <span>Copy server IP</span>

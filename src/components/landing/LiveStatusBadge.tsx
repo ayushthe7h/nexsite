@@ -12,7 +12,7 @@ export function LiveStatusBadge({ compact = false }: { compact?: boolean }) {
       <div className="rounded-full flex items-center gap-2 px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] text-xs font-medium">
         {status.loading ? (
           <>
-            <Loader2 className="w-3 h-3 text-[#ff2e2e] animate-spin" />
+            <Loader2 className="w-3 h-3 text-nx-brand animate-spin" />
             <span className="text-zinc-400">Pinging server...</span>
           </>
         ) : status.online ? (
@@ -40,7 +40,7 @@ export function LiveStatusBadge({ compact = false }: { compact?: boolean }) {
     <div className="rounded-full inline-flex items-center gap-2.5 px-4 py-2 bg-white/[0.04] border border-white/[0.08] text-xs sm:text-sm">
       {status.loading ? (
         <>
-          <Loader2 className="w-3.5 h-3.5 text-[#ff2e2e] animate-spin" />
+          <Loader2 className="w-3.5 h-3.5 text-nx-brand animate-spin" />
           <span className="text-zinc-400 font-medium">Checking live telemetry...</span>
         </>
       ) : status.online ? (
@@ -58,7 +58,7 @@ export function LiveStatusBadge({ compact = false }: { compact?: boolean }) {
           </span>
           <span className="text-zinc-600">|</span>
           <span className="text-zinc-300 font-mono font-medium flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#ff2e2e]" />
+            <Users className="w-3.5 h-3.5 text-nx-brand" />
             <span className="text-white font-bold">{status.onlinePlayers}</span> / {status.maxPlayers} playing now
           </span>
         </>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Copy, Check, ExternalLink } from "lucide-react";
+import { Copy, Check, ExternalLink, ShieldCheck } from "lucide-react";
 import { useToastNotification } from "./ToastContext";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 
@@ -20,7 +20,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#09090b] border-t border-white/[0.08] pt-20 pb-12 relative z-10 text-zinc-400 text-sm">
+    <footer className="bg-nx-page border-t border-white/[0.08] pt-20 pb-12 relative z-10 text-zinc-400 text-sm">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
           {/* Col 1: Brand info */}
@@ -36,7 +36,7 @@ export function Footer() {
                 />
               </div>
               <span className="font-['Chakra_Petch'] text-2xl font-bold tracking-tight text-white leading-none">
-                NEXCORE<span className="text-[#ff2e2e]">MC</span>
+                NEXCORE<span className="text-nx-brand">MC</span>
               </span>
             </Link>
 
@@ -44,7 +44,7 @@ export function Footer() {
               India&apos;s premier dedicated Minecraft multiplayer network. Low-latency Mumbai hosting, active competitive tournaments, and custom survival realms.
             </p>
 
-            <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-3.5 flex items-center justify-between gap-4 w-full max-w-xs">
+            <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-3.5 flex items-center justify-between gap-4 w-full max-w-xs">
               <div className="flex flex-col">
                 <span className="text-[11px] text-zinc-500 mb-1">
                   Server address
@@ -71,16 +71,13 @@ export function Footer() {
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <Link href="/how-to-join" className="hover:text-white transition-colors">
-              How to join
-            </Link>
             <Link href="/features" className="hover:text-white transition-colors">
               Network features
             </Link>
             <Link href="/store" className="hover:text-white transition-colors flex items-center gap-1.5">
               <span>Store & ranks</span>
               {!settings.storeOpen && (
-                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">Closed</span>
+                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-nx-brand/15 text-nx-brand-2">Closed</span>
               )}
             </Link>
             <Link href="/staff" className="hover:text-white transition-colors">
@@ -89,11 +86,8 @@ export function Footer() {
             <Link href="/apply" className="hover:text-white transition-colors flex items-center gap-1.5">
               <span>Apply for staff</span>
               {!settings.staffApplicationsOpen && (
-                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-[#ff2e2e]/15 text-[#ff4545]">Closed</span>
+                <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-nx-brand/15 text-nx-brand-2">Closed</span>
               )}
-            </Link>
-            <Link href="/panel" className="hover:text-white transition-colors">
-              Staff control panel
             </Link>
           </div>
 
@@ -138,8 +132,15 @@ export function Footer() {
 
         {/* Bottom Disclaimer */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <div>
-            &copy; 2026 NexCoreMC Network. All rights reserved.
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+            <span>&copy; 2026 NexCoreMC Network. All rights reserved.</span>
+            <Link
+              href="/panel"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-nx-brand/40 transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Are you staff?</span>
+            </Link>
           </div>
           <div className="text-center md:text-right max-w-md text-[11px] leading-relaxed font-mono">
             Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

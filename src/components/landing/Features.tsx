@@ -49,11 +49,11 @@ export function Features() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
             Network advantages
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-            Why play on <span className="text-[#ff4545]">NexCoreMC</span>
+            Why play on <span className="text-nx-brand-2">NexCoreMC</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Built by competitive Minecraft veterans for gamers who demand high performance, fair play, and an active community.
@@ -71,10 +71,10 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: "easeOut" }}
-                className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] group relative p-7 hover:bg-white/[0.04] transition-colors duration-300 flex flex-col justify-between"
+                className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] group relative p-7 hover:bg-white/[0.04] transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="rounded-xl w-12 h-12 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center text-[#ff2e2e] mb-6 group-hover:scale-110 transition-all duration-300">
+                  <div className="rounded-xl w-12 h-12 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center text-nx-brand mb-6 group-hover:scale-110 transition-all duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
 
@@ -88,7 +88,7 @@ export function Features() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center gap-2 text-xs font-mono text-zinc-500">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff2e2e]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-nx-brand" />
                   <span>Verified infrastructure</span>
                 </div>
               </motion.div>

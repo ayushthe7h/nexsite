@@ -78,7 +78,7 @@ export function SkinViewer3D({ username, width = 220, height = 280, className = 
     <div className={`relative ${className}`} style={{ width, height }}>
       {!loaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-7 h-7 border-2 border-white/10 border-t-[#ff2e2e] rounded-full animate-spin" />
+          <div className="w-7 h-7 border-2 border-white/10 border-t-nx-brand rounded-full animate-spin" />
         </div>
       )}
       <canvas

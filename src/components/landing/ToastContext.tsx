@@ -40,9 +40,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="pointer-events-auto flex items-start gap-3.5 p-4 rounded-xl bg-[#111115]/95 border border-[#ff2e2e]/30 backdrop-blur-xl shadow-2xl shadow-black/80 text-white"
+              className="pointer-events-auto flex items-start gap-3.5 p-4 rounded-xl bg-nx-panel/95 border border-nx-brand/30 backdrop-blur-xl shadow-2xl shadow-black/80 text-white"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#ff2e2e]/15 border border-[#ff2e2e]/40 flex items-center justify-center text-[#ff2e2e] shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-nx-brand/15 border border-nx-brand/40 flex items-center justify-center text-nx-brand shrink-0 mt-0.5">
                 <Check className="w-4 h-4" />
               </div>
               <div className="flex flex-col gap-0.5 min-w-0">

@@ -13,12 +13,13 @@ export const metadata: Metadata = {
 const LEADERSHIP = [
   { username: "AkashXD", role: "Founder", accent: "gold" as const },
   { username: "NotAyush_XD", role: "Owner", accent: "red" as const },
-  { username: "Charizard_Verma", role: "Co-Owner", accent: "pink" as const },
+  { username: "DevilMindV", role: "Co-Owner", accent: "pink" as const },
 ];
 
 const STAFF = [
-  { username: "Harsuu", role: "Manager", accent: "blue" as const },
-  { username: "DevilMindV", role: "Partner", accent: "emerald" as const },
+  { username: "Harsuu", role: "Server Manager", accent: "blue" as const },
+  { username: "Tishanop", role: "Sr. Admin", accent: "emerald" as const },
+  { username: "MentalDaaku", role: "Sr. Developer", accent: "violet" as const },
 ];
 
 export default function StaffPage() {
@@ -31,17 +32,17 @@ export default function StaffPage() {
           <span>Home</span>
         </Link>
         <span className="text-zinc-600">/</span>
-        <span className="text-[#ff4545] font-semibold">Staff</span>
+        <span className="text-nx-brand-2 font-semibold">Staff</span>
       </div>
 
       {/* Leadership header */}
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+        <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
           <Crown className="w-3.5 h-3.5" />
           <span>Leadership</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-          Meet the <span className="text-[#ff4545]">team</span>
+          Meet the <span className="text-nx-brand-2">team</span>
         </h1>
         <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
           NexCoreMC is built and run by a small team that plays on the server every day. Drag any card to spin the model around.
@@ -57,17 +58,14 @@ export default function StaffPage() {
 
       {/* Server staff header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-white/[0.05] border border-white/10 text-zinc-300 text-sm font-medium mb-5">
+        <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-white/[0.05] border border-white/10 text-zinc-300 text-sm font-medium">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Server staff</span>
         </div>
-        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
-          The rest of the crew
-        </h2>
       </div>
 
       {/* Staff cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-2xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         {STAFF.map((person) => (
           <StaffCard key={person.username} username={person.username} role={person.role} accent={person.accent} size="compact" />
         ))}

@@ -97,7 +97,7 @@ export function SiteOverlay() {
 
       {/* 2. Full Site Maintenance Screen Overlay */}
       {isMaintenanceActive && (
-        <div className="fixed inset-0 z-[100] bg-[#09090b] text-[#f4f4f6] flex flex-col items-center justify-center p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[100] bg-nx-page text-nx-ink flex flex-col items-center justify-center p-6 overflow-y-auto">
           {/* Ambient Lighting */}
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-amber-500/10 blur-[150px] rounded-full pointer-events-none" />
 
@@ -105,7 +105,7 @@ export function SiteOverlay() {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="w-full max-w-2xl text-center relative z-10 p-8 sm:p-12 rounded-3xl bg-[#111115]/95 border border-amber-500/20 shadow-2xl shadow-black/80"
+            className="w-full max-w-2xl text-center relative z-10 p-8 sm:p-12 rounded-3xl bg-nx-panel/95 border border-amber-500/20 shadow-2xl shadow-black/80"
           >
             {/* Logo with Maintenance Aura */}
             <div className="relative mb-6">
@@ -178,9 +178,9 @@ export function SiteOverlay() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="w-full max-w-sm p-6 rounded-2xl bg-[#111115] border border-white/10 shadow-2xl text-center"
+                  className="w-full max-w-sm p-6 rounded-2xl bg-nx-panel border border-white/10 shadow-2xl text-center"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#ff2e2e]/10 border border-[#ff2e2e]/30 flex items-center justify-center mx-auto mb-4 text-[#ff2e2e]">
+                  <div className="w-12 h-12 rounded-xl bg-nx-brand/10 border border-nx-brand/30 flex items-center justify-center mx-auto mb-4 text-nx-brand">
                     <Unlock className="w-6 h-6" />
                   </div>
                   <h3 className="font-heading text-lg font-bold text-white mb-1">
@@ -202,7 +202,7 @@ export function SiteOverlay() {
                       placeholder="Enter staff passcode"
                       value={bypassPasscode}
                       onChange={(e) => setBypassPasscode(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-[#ff2e2e]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-nx-brand"
                       autoFocus
                     />
                     <div className="flex gap-2">
@@ -215,7 +215,7 @@ export function SiteOverlay() {
                       </button>
                       <button
                         type="submit"
-                        className="flex-1 py-2.5 rounded-full bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer transition-colors"
+                        className="flex-1 py-2.5 rounded-full bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer transition-colors"
                       >
                         Unlock
                       </button>

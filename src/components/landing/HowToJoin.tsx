@@ -109,11 +109,11 @@ export function HowToJoin() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
             Connection guide
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-            How to<br /><span className="text-[#ff4545]">join NexCoreMC</span>
+            How to<br /><span className="text-nx-brand-2">join NexCoreMC</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Connect in under 60 seconds with full cross-play support for PC, Mobile, and Console.
@@ -127,7 +127,7 @@ export function HowToJoin() {
               onClick={() => setActiveTab("java")}
               className={`rounded-full relative flex items-center gap-2.5 px-6 py-2.5 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                 activeTab === "java"
-                  ? "bg-[#ff2e2e] text-white"
+                  ? "bg-nx-brand text-white"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -139,7 +139,7 @@ export function HowToJoin() {
               onClick={() => setActiveTab("bedrock")}
               className={`rounded-full relative flex items-center gap-2.5 px-6 py-2.5 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                 activeTab === "bedrock"
-                  ? "bg-[#ff2e2e] text-white"
+                  ? "bg-nx-brand text-white"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -164,11 +164,11 @@ export function HowToJoin() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] relative p-6 hover:bg-white/[0.04] transition-colors duration-300 group flex flex-col justify-between"
+                  className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] relative p-6 hover:bg-white/[0.04] transition-colors duration-300 group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <span className="font-heading text-2xl font-bold text-[#ff2e2e]">
+                      <span className="font-heading text-2xl font-bold text-nx-brand">
                         {step.step}
                       </span>
                       <div className="rounded-xl w-11 h-11 bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-300 group-hover:text-white transition-all">
@@ -186,7 +186,7 @@ export function HowToJoin() {
 
                   <div className="mt-6 pt-4 border-t border-white/[0.06] text-[11px] font-mono text-zinc-500 flex items-center justify-between">
                     <span>Step {idx + 1} of 4</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff2e2e]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-nx-brand" />
                   </div>
                 </div>
               );
@@ -200,10 +200,10 @@ export function HowToJoin() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="flex items-center gap-4 text-left">
-            <div className="rounded-xl w-12 h-12 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center text-[#ff2e2e] shrink-0">
+            <div className="rounded-xl w-12 h-12 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center text-nx-brand shrink-0">
               <Server className="w-6 h-6" />
             </div>
             <div>
@@ -220,7 +220,7 @@ export function HowToJoin() {
             {activeTab === "java" ? (
               <button
                 onClick={handleCopyJava}
-                className="rounded-full w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer transition-colors"
+                className="rounded-full w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer transition-colors"
               >
                 {copiedJava ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedJava ? "Copied" : "Copy Java IP"}</span>
@@ -228,7 +228,7 @@ export function HowToJoin() {
             ) : (
               <button
                 onClick={handleCopyBedrock}
-                className="rounded-full w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer transition-colors"
+                className="rounded-full w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer transition-colors"
               >
                 {copiedBedrock ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedBedrock ? "Copied" : "Copy Bedrock IP"}</span>

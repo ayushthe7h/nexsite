@@ -43,7 +43,7 @@ function PillSwitch({ on, onToggle, label }: { on: boolean; onToggle: () => void
       aria-pressed={on}
       aria-label={label}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
-        on ? "bg-[#ff2e2e] border-[#ff2e2e]" : "bg-white/10 border-white/10"
+        on ? "bg-nx-brand border-nx-brand" : "bg-white/10 border-white/10"
       }`}
     >
       <motion.span
@@ -72,7 +72,7 @@ function CopyField({
   return (
     <div>
       <label className="text-xs text-zinc-400 block mb-1.5">{label}</label>
-      <div className="flex items-center gap-1.5 rounded-xl bg-white/[0.04] border border-white/10 pr-1.5 focus-within:border-[#ff2e2e]/60 transition-colors">
+      <div className="flex items-center gap-1.5 rounded-xl bg-white/[0.04] border border-white/10 pr-1.5 focus-within:border-nx-brand/60 transition-colors">
         <input
           type="text"
           value={value}
@@ -116,11 +116,11 @@ function SettingsCard({
     <motion.section
       id={id}
       variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-      className="scroll-mt-28 rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6 sm:p-7"
+      className="scroll-mt-28 rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6 sm:p-7"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-white/[0.06]">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#ff4545] shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-nx-brand-2 shrink-0">
             {icon}
           </div>
           <div>
@@ -299,16 +299,16 @@ export default function AdminPanelPage() {
   // ---------------------------------------------------------------------
   if (!isAuthenticated) {
     return (
-      <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-[#09090b]">
+      <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="w-full max-w-sm p-8 rounded-2xl bg-[#111114] border border-white/10 relative overflow-hidden text-center"
+          className="w-full max-w-sm p-8 rounded-2xl bg-nx-panel border border-white/10 relative overflow-hidden text-center"
         >
-          <div className="absolute top-0 right-0 w-56 h-56 bg-[#ff2e2e]/10 blur-[90px] rounded-full pointer-events-none" />
+          <div className="absolute top-0 right-0 w-56 h-56 bg-nx-brand/10 blur-[90px] rounded-full pointer-events-none" />
 
-          <div className="w-11 h-11 rounded-xl bg-[#ff2e2e]/10 border border-[#ff2e2e]/25 flex items-center justify-center mx-auto mb-5 text-[#ff4545]">
+          <div className="w-11 h-11 rounded-xl bg-nx-brand/10 border border-nx-brand/25 flex items-center justify-center mx-auto mb-5 text-nx-brand-2">
             <Lock className="w-5 h-5" />
           </div>
 
@@ -330,7 +330,7 @@ export default function AdminPanelPage() {
               placeholder="Staff passcode"
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
               autoFocus
             />
 
@@ -339,7 +339,7 @@ export default function AdminPanelPage() {
               whileTap={{ scale: loginLoading ? 1 : 0.98 }}
               type="submit"
               disabled={loginLoading}
-              className="w-full py-3 rounded-xl bg-[#ff2e2e] hover:bg-[#ff4545] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold cursor-pointer transition-colors"
+              className="w-full py-3 rounded-xl bg-nx-brand hover:bg-nx-brand-2 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold cursor-pointer transition-colors"
             >
               {loginLoading ? "Signing in..." : "Sign in"}
             </motion.button>
@@ -366,14 +366,14 @@ export default function AdminPanelPage() {
   ];
 
   return (
-    <div className="pt-32 pb-16 relative bg-[#09090b] min-h-screen selection:bg-[#ff2e2e]/30 selection:text-white">
+    <div className="pt-32 pb-16 relative bg-nx-page min-h-screen selection:bg-nx-brand/30 selection:text-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
         {/* ---------------------------------------------------------- */}
         {/* Sidebar */}
         {/* ---------------------------------------------------------- */}
         <aside className="hidden lg:flex flex-col h-[calc(100vh-8rem)] sticky top-32 pb-8">
           <div className="flex items-center gap-2.5 px-1 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-[#ff2e2e] flex items-center justify-center text-white font-bold text-sm shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-sm shrink-0">
               N
             </div>
             <div className="min-w-0">
@@ -425,7 +425,7 @@ export default function AdminPanelPage() {
 
           <div className="pt-4 mt-4 border-t border-white/[0.06]">
             <div className="flex items-center gap-2.5 px-2 py-2">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-[#ff2e2e]/15 text-[#ff4545]">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-nx-brand/15 text-nx-brand-2">
                 S
               </div>
               <div className="min-w-0">
@@ -457,7 +457,7 @@ export default function AdminPanelPage() {
           {/* Mobile-only top bar (sidebar is lg+ only) */}
           <div className="flex lg:hidden items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#ff2e2e] flex items-center justify-center text-white font-bold text-xs">N</div>
+              <div className="w-7 h-7 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-xs">N</div>
               <span className="text-white text-sm font-semibold">Staff panel</span>
             </div>
             <button
@@ -527,21 +527,21 @@ export default function AdminPanelPage() {
 
           {/* Stat tiles */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-            <div className="rounded-xl bg-[#111114]/90 border border-white/[0.08] p-4">
+            <div className="rounded-xl bg-nx-panel/90 border border-white/[0.08] p-4">
               <div className="flex items-center gap-1.5 text-zinc-500 text-xs mb-2">
                 <Megaphone className="w-3.5 h-3.5" />
                 <span>Banner</span>
               </div>
               <div className="text-white text-lg font-semibold">{siteSettings.topBannerEnabled ? "Active" : "Off"}</div>
             </div>
-            <div className="rounded-xl bg-[#111114]/90 border border-white/[0.08] p-4">
+            <div className="rounded-xl bg-nx-panel/90 border border-white/[0.08] p-4">
               <div className="flex items-center gap-1.5 text-zinc-500 text-xs mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Visual FX</span>
               </div>
               <div className="text-white text-lg font-semibold">{fxEnabledCount}/2 enabled</div>
             </div>
-            <div className="rounded-xl bg-[#111114]/90 border border-white/[0.08] p-4 col-span-2 sm:col-span-1">
+            <div className="rounded-xl bg-nx-panel/90 border border-white/[0.08] p-4 col-span-2 sm:col-span-1">
               <div className="flex items-center gap-1.5 text-zinc-500 text-xs mb-2">
                 <Database className="w-3.5 h-3.5" />
                 <span>Settings storage</span>
@@ -582,7 +582,7 @@ export default function AdminPanelPage() {
                     rows={2}
                     value={siteSettings.maintenanceMessage}
                     onChange={(e) => updateSiteSettings({ maintenanceMessage: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors resize-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -593,7 +593,7 @@ export default function AdminPanelPage() {
                       value={siteSettings.maintenanceEta}
                       onChange={(e) => updateSiteSettings({ maintenanceEta: e.target.value })}
                       placeholder="e.g. Today at 11:30 PM IST"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                   <div className="flex items-end">
@@ -632,7 +632,7 @@ export default function AdminPanelPage() {
                     value={siteSettings.topBannerText}
                     onChange={(e) => updateSiteSettings({ topBannerText: e.target.value })}
                     placeholder="e.g. 🔥 Weekend 2x Coins & XP Event is LIVE! Join now."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -650,7 +650,7 @@ export default function AdminPanelPage() {
                           onClick={() => updateSiteSettings({ topBannerType: theme.id as "event" | "urgent" | "info" | "success" })}
                           className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
                             siteSettings.topBannerType === theme.id
-                              ? "border-[#ff2e2e] bg-[#ff2e2e]/10 text-white"
+                              ? "border-nx-brand bg-nx-brand/10 text-white"
                               : "border-white/10 bg-transparent text-zinc-400 hover:text-white"
                           }`}
                         >
@@ -666,7 +666,7 @@ export default function AdminPanelPage() {
                       value={siteSettings.topBannerLink}
                       onChange={(e) => updateSiteSettings({ topBannerLink: e.target.value })}
                       placeholder="https://discord.gg/nexcoremc or /store"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                 </div>
@@ -755,7 +755,7 @@ export default function AdminPanelPage() {
                   value={siteSettings.storeClosedMessage}
                   onChange={(e) => updateSiteSettings({ storeClosedMessage: e.target.value })}
                   placeholder="e.g. Store reopens this weekend!"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                 />
               </div>
             </SettingsCard>
@@ -839,7 +839,7 @@ export default function AdminPanelPage() {
                       value={siteSettings.currentSeason}
                       onChange={(e) => updateSiteSettings({ currentSeason: e.target.value })}
                       placeholder="e.g. Season 2"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                   <div>
@@ -849,7 +849,7 @@ export default function AdminPanelPage() {
                       value={siteSettings.closedMessage}
                       onChange={(e) => updateSiteSettings({ closedMessage: e.target.value })}
                       placeholder="Shown on /apply when applications are closed"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                 </div>
@@ -894,7 +894,7 @@ export default function AdminPanelPage() {
                       type="password"
                       value={currentPasscodeInput}
                       onChange={(e) => setCurrentPasscodeInput(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                   <div>
@@ -904,7 +904,7 @@ export default function AdminPanelPage() {
                       value={newPasscodeInput}
                       onChange={(e) => setNewPasscodeInput(e.target.value)}
                       placeholder="At least 6 characters"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                   <div>
@@ -913,13 +913,13 @@ export default function AdminPanelPage() {
                       type="password"
                       value={confirmPasscodeInput}
                       onChange={(e) => setConfirmPasscodeInput(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-nx-brand/60 transition-colors"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={changePasswordLoading}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#ff2e2e] hover:bg-[#ff4545] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-nx-brand hover:bg-nx-brand-2 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     {changePasswordLoading ? "Updating..." : "Update passcode"}
                   </button>

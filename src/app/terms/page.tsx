@@ -21,17 +21,17 @@ export default function TermsPage() {
               <span>Home</span>
             </Link>
             <span className="text-zinc-600">/</span>
-            <span className="text-[#ff4545] font-semibold">Terms & Conditions</span>
+            <span className="text-nx-brand-2 font-semibold">Terms & Conditions</span>
           </div>
 
           {/* Header */}
           <div className="text-center mb-12">
-            <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+            <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
               <Scale className="w-3.5 h-3.5" />
               <span>Terms of service</span>
             </div>
             <h1 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-              Terms &<br /><span className="text-[#ff4545]">conditions</span>
+              Terms &<br /><span className="text-nx-brand-2">conditions</span>
             </h1>
             <p className="text-zinc-400 text-sm font-mono">
               Effective Date: October 9, 2026 | Last Updated: October 2026
@@ -39,7 +39,7 @@ export default function TermsPage() {
           </div>
 
           {/* Content Card */}
-          <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-8 sm:p-12 space-y-10 text-zinc-300 text-sm sm:text-base leading-relaxed">
+          <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-8 sm:p-12 space-y-10 text-zinc-300 text-sm sm:text-base leading-relaxed">
             <section className="space-y-3">
               <h2 className="text-xl font-bold font-heading text-white pb-2 border-b border-white/10">
                 1. Agreement to Terms
@@ -54,7 +54,7 @@ export default function TermsPage() {
                 2. Player Conduct & Fair Play Rules
               </h2>
               <p>NexCoreMC is committed to an enjoyable, competitive, and respectful gaming environment. You agree not to:</p>
-              <ul className="space-y-2 pl-4 list-disc marker:text-[#ff2e2e]">
+              <ul className="space-y-2 pl-4 list-disc marker:text-nx-brand">
                 <li><strong className="text-white">Use Unauthorized Modifications:</strong> Using hacked clients, combat cheats (KillAura, Reach, Auto-Clicker, Aimbot), movement hacks (Fly, Speed, Jesus), X-Ray texture packs, or automated bot scripts is strictly prohibited.</li>
                 <li><strong className="text-white">Exploit Bugs or Duplication Glitches:</strong> Any discovery of game-breaking duplication or economy bugs must be reported directly to staff. Exploiting glitches will result in immediate permanent bans.</li>
                 <li><strong className="text-white">Engage in Disruptive Behavior:</strong> Harassment, hate speech, spamming, advertising other servers, doxxing, or real-world threats are strictly forbidden across all text chats and Discord channels.</li>
@@ -67,7 +67,7 @@ export default function TermsPage() {
                 3. Virtual Goods & Store Purchases
               </h2>
               <p>When purchasing server ranks, cosmetic tags, or perks from our official Discord store:</p>
-              <ul className="space-y-2 pl-4 list-disc marker:text-[#ff2e2e]">
+              <ul className="space-y-2 pl-4 list-disc marker:text-nx-brand">
                 <li><strong className="text-white">Digital Goods Delivery:</strong> All purchases represent non-tangible digital items that are activated automatically upon order verification.</li>
                 <li><strong className="text-white">Monthly Subscription Terms:</strong> Server ranks (VIP+, CORE, BOSS, GOD, NEX, CUSTOM) are active on a monthly cycle from the date of activation.</li>
                 <li><strong className="text-white">Non-Pay-to-Win (Non-P2W) Standard:</strong> Ranks grant convenience features, custom tags, expanded vault storage, and cosmetic privileges. They do not alter fundamental combat mechanics.</li>
@@ -112,7 +112,7 @@ export default function TermsPage() {
                   href="https://discord.gg/nexcoremc"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#ff2e2e] hover:underline font-medium"
+                  className="text-nx-brand hover:underline font-medium"
                 >
                   discord.gg/nexcoremc
                 </a>.

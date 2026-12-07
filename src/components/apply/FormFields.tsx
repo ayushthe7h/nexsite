@@ -2,7 +2,7 @@
 
 // Shared form primitives for the /apply multi-step form - deliberately
 // built from the same raw Tailwind classes used throughout /panel
-// (bg-white/[0.04], border-white/10, rounded-xl, focus:border-[#ff2e2e]/60)
+// (bg-white/[0.04], border-white/10, rounded-xl, focus:border-nx-brand/60)
 // rather than the project's unused shadcn ui/ primitives, so these fields
 // look like they were always part of the site.
 import React, { useEffect, useRef } from "react";
@@ -26,7 +26,7 @@ const inputBase =
   "w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border text-white text-sm placeholder-zinc-600 focus:outline-none transition-colors";
 
 function borderClass(error?: boolean) {
-  return error ? "border-red-500/50 focus:border-red-500/70" : "border-white/10 focus:border-[#ff2e2e]/60";
+  return error ? "border-red-500/50 focus:border-red-500/70" : "border-white/10 focus:border-nx-brand/60";
 }
 
 export function TextInput({
@@ -75,12 +75,12 @@ export function SelectInput({
       className={`${inputBase} ${borderClass(error)} appearance-none cursor-pointer`}
     >
       {placeholder && (
-        <option value="" disabled className="bg-[#111114]">
+        <option value="" disabled className="bg-nx-panel">
           {placeholder}
         </option>
       )}
       {options.map((opt) => (
-        <option key={opt.value} value={opt.value} className="bg-[#111114]">
+        <option key={opt.value} value={opt.value} className="bg-nx-panel">
           {opt.label}
         </option>
       ))}
@@ -112,7 +112,7 @@ export function PillRadioGroup({
             aria-pressed={active}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
               active
-                ? "border-[#ff2e2e] bg-[#ff2e2e]/10 text-white"
+                ? "border-nx-brand bg-nx-brand/10 text-white"
                 : "border-white/10 bg-transparent text-zinc-400 hover:text-white hover:border-white/20"
             }`}
           >
@@ -152,7 +152,7 @@ export function PillCheckboxGroup({
             aria-pressed={active}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
               active
-                ? "border-[#ff2e2e] bg-[#ff2e2e]/10 text-white"
+                ? "border-nx-brand bg-nx-brand/10 text-white"
                 : "border-white/10 bg-transparent text-zinc-400 hover:text-white hover:border-white/20"
             }`}
           >
@@ -180,7 +180,7 @@ export function SkillScalePicker({ value, onChange }: { value: number; onChange:
             aria-label={`${n} out of 5`}
             className={`w-11 h-11 rounded-xl text-sm font-semibold transition-colors cursor-pointer border ${
               active
-                ? "border-[#ff2e2e] bg-[#ff2e2e]/15 text-white"
+                ? "border-nx-brand bg-nx-brand/15 text-white"
                 : "border-white/10 bg-white/[0.02] text-zinc-500 hover:text-white hover:border-white/20"
             }`}
           >

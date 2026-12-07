@@ -203,14 +203,14 @@ export default function ApplyPage() {
   }
 
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 bg-[#09090b] min-h-screen relative">
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#ff2e2e]/10 blur-[120px] rounded-full pointer-events-none" />
+    <div className="pt-32 pb-24 px-4 sm:px-6 bg-nx-page min-h-screen relative">
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-nx-brand/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-2xl mx-auto relative">
         {/* Hero */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-xs text-zinc-400 mb-5">
-            <Users className="w-3.5 h-3.5 text-[#ff4545]" />
+            <Users className="w-3.5 h-3.5 text-nx-brand-2" />
             <span>{settings.currentSeason} applications are open</span>
           </div>
           <h1 className="text-3xl sm:text-[2.5rem] font-bold text-white font-['Chakra_Petch'] tracking-tight mb-3 leading-tight">
@@ -288,7 +288,7 @@ export default function ApplyPage() {
               whileTap={{ scale: 0.98 }}
               type="button"
               onClick={goNext}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               Continue
               <ChevronRight className="w-4 h-4" />
@@ -318,14 +318,14 @@ function StepShell({ children }: { children: React.ReactNode }) {
 }
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6 sm:p-7 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6 sm:p-7 ${className}`}>{children}</div>;
 }
 
 function GuidelinesCard() {
   return (
     <Card className="mb-6">
       <div className="flex items-start gap-3 mb-4">
-        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#ff4545] shrink-0">
+        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-nx-brand-2 shrink-0">
           <ShieldCheck className="w-4 h-4" />
         </div>
         <div>
@@ -336,7 +336,7 @@ function GuidelinesCard() {
       <ul className="space-y-2">
         {APPLICATION_GUIDELINES.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff2e2e] mt-1.5 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-nx-brand mt-1.5 shrink-0" />
             <span>{item}</span>
           </li>
         ))}
@@ -355,7 +355,7 @@ function Stepper({ step }: { step: number }) {
               initial={false}
               animate={{ width: i <= step ? "100%" : "0%" }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="h-full bg-[#ff2e2e]"
+              className="h-full bg-nx-brand"
             />
           </div>
         ))}
@@ -562,7 +562,7 @@ function Step4({ answers, update, errors }: StepProps) {
           type="checkbox"
           checked={answers.antiAiConfirmed}
           onChange={(e) => update("antiAiConfirmed", e.target.checked)}
-          className="mt-0.5 w-4 h-4 rounded accent-[#ff2e2e] cursor-pointer shrink-0"
+          className="mt-0.5 w-4 h-4 rounded accent-nx-brand cursor-pointer shrink-0"
         />
         <span className="text-sm text-zinc-300">I confirm all answers are my own and not written using AI.</span>
       </label>
@@ -678,7 +678,7 @@ function ReviewScreen({
           type="button"
           onClick={onSubmit}
           disabled={submitting}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#ff2e2e] hover:bg-[#ff4545] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-nx-brand hover:bg-nx-brand-2 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer"
         >
           {submitting ? "Submitting…" : "Submit Application"}
         </motion.button>
@@ -693,12 +693,12 @@ function ReviewScreen({
 
 function SuccessScreen({ applicationId, discordUrl }: { applicationId: string; discordUrl: string }) {
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-[#09090b]">
+    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-md p-8 rounded-2xl bg-[#111114] border border-white/10 relative overflow-hidden text-center"
+        className="w-full max-w-md p-8 rounded-2xl bg-nx-panel border border-white/10 relative overflow-hidden text-center"
       >
         <div className="absolute top-0 right-0 w-56 h-56 bg-emerald-500/10 blur-[90px] rounded-full pointer-events-none" />
 
@@ -745,16 +745,16 @@ function SuccessScreen({ applicationId, discordUrl }: { applicationId: string; d
 
 function ClosedCard({ message, discordUrl }: { message: string; discordUrl: string }) {
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-[#09090b]">
+    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-md p-8 rounded-2xl bg-[#111114] border border-white/10 relative overflow-hidden text-center"
+        className="w-full max-w-md p-8 rounded-2xl bg-nx-panel border border-white/10 relative overflow-hidden text-center"
       >
-        <div className="absolute top-0 right-0 w-56 h-56 bg-[#ff2e2e]/10 blur-[90px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-56 h-56 bg-nx-brand/10 blur-[90px] rounded-full pointer-events-none" />
 
-        <div className="w-14 h-14 rounded-2xl bg-[#ff2e2e]/10 border border-[#ff2e2e]/25 flex items-center justify-center mx-auto mb-5 text-[#ff4545]">
+        <div className="w-14 h-14 rounded-2xl bg-nx-brand/10 border border-nx-brand/25 flex items-center justify-center mx-auto mb-5 text-nx-brand-2">
           <Lock className="w-6 h-6" />
         </div>
 

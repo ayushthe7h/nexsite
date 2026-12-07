@@ -25,8 +25,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark antialiased">
+    <html lang="en" className="dark antialiased" suppressHydrationWarning>
       <head>
+        {/* Re-apply the saved theme before first paint (see ThemeToggle). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("nexcore_theme")==="light"){var r=document.documentElement;r.dataset.theme="light";r.classList.remove("dark")}}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -34,7 +40,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#09090b] text-[#f4f4f6] selection:bg-[#ff2e2e]/30 selection:text-white flex flex-col font-sans">
+      <body className="min-h-screen bg-nx-page text-nx-ink selection:bg-nx-brand/30 selection:text-white flex flex-col font-sans">
         <SmoothScrollProvider>
           <TooltipProvider delay={150}>
             <ToastProvider>

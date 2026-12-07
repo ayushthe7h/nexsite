@@ -44,10 +44,10 @@ export function StatsStrip() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
-              className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-5 hover:bg-white/[0.04] transition-colors duration-300 group"
+              className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-5 hover:bg-white/[0.04] transition-colors duration-300 group"
             >
               <div className="flex items-start gap-4">
-                <div className="rounded-xl w-11 h-11 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center text-[#ff2e2e] shrink-0 group-hover:bg-[#ff2e2e]/15 transition-all duration-300">
+                <div className="rounded-xl w-11 h-11 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center text-nx-brand shrink-0 group-hover:bg-nx-brand/15 transition-all duration-300">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">

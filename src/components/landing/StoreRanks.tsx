@@ -128,8 +128,8 @@ export function StoreRanks() {
       id: "nex",
       name: "NEX",
       badge: "ULTIMATE",
-      color: "text-[#ff4545]",
-      glowColor: "group-hover:bg-[#ff2e2e]/10",
+      color: "text-nx-brand-2",
+      glowColor: "group-hover:bg-nx-brand/10",
       priceInr: "₹1199",
       priceUsd: "$12.56",
       tag: "[NEX]",
@@ -249,12 +249,12 @@ export function StoreRanks() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
             Network store
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
             Server ranks &<br />
-            <span className="text-[#ff4545]">VIP packs</span>
+            <span className="text-nx-brand-2">VIP packs</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Fuel the network, skip the grind — extra homes, vault space, and kit perks that actually matter.
@@ -268,7 +268,7 @@ export function StoreRanks() {
                 onClick={() => setCurrency("inr")}
                 className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
                   currency === "inr"
-                    ? "bg-[#ff2e2e] text-white"
+                    ? "bg-nx-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -278,7 +278,7 @@ export function StoreRanks() {
                 onClick={() => setCurrency("usd")}
                 className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
                   currency === "usd"
-                    ? "bg-[#ff2e2e] text-white"
+                    ? "bg-nx-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -297,7 +297,7 @@ export function StoreRanks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
-              className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-7 transition-colors duration-300 flex flex-col justify-between group relative overflow-hidden"
+              className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-7 transition-colors duration-300 flex flex-col justify-between group relative overflow-hidden"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -325,7 +325,7 @@ export function StoreRanks() {
                 <div className="space-y-2.5 pt-4 border-t border-white/[0.06] mb-6">
                   {rank.perks.map((perk, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff2e2e] shrink-0 mt-1.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-nx-brand shrink-0 mt-1.5" />
                       <span>{perk}</span>
                     </div>
                   ))}
@@ -352,7 +352,7 @@ export function StoreRanks() {
                 ) : (
                   <button
                     onClick={() => openBuyModal(rank)}
-                    className="rounded-full w-full py-2.5 bg-[#ff2e2e] hover:bg-[#ff4545] text-sm font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="rounded-full w-full py-2.5 bg-nx-brand hover:bg-nx-brand-2 text-sm font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <span>Buy now</span>
                   </button>
@@ -368,7 +368,7 @@ export function StoreRanks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6 sm:p-8 overflow-x-auto"
+          className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6 sm:p-8 overflow-x-auto"
         >
           <div className="mb-6 flex items-center justify-between flex-wrap gap-2">
             <h3 className="font-heading text-lg font-bold text-white">
@@ -385,7 +385,7 @@ export function StoreRanks() {
                 <th className="py-3 px-3 text-blue-400">CORE</th>
                 <th className="py-3 px-3 text-cyan-400">BOSS</th>
                 <th className="py-3 px-3 text-amber-400">GOD</th>
-                <th className="py-3 px-3 text-[#ff4545]">NEX</th>
+                <th className="py-3 px-3 text-nx-brand-2">NEX</th>
                 <th className="py-3 px-3 text-pink-400">CUSTOM</th>
               </tr>
             </thead>
@@ -423,7 +423,7 @@ export function StoreRanks() {
                 <td className="py-3 px-3 font-mono">20 min</td>
                 <td className="py-3 px-3 font-mono">20 min</td>
                 <td className="py-3 px-3 text-amber-400 font-mono">∞</td>
-                <td className="py-3 px-3 text-[#ff4545] font-mono">∞</td>
+                <td className="py-3 px-3 text-nx-brand-2 font-mono">∞</td>
                 <td className="py-3 px-3 text-pink-400 font-mono">∞</td>
               </tr>
               <tr>
@@ -432,7 +432,7 @@ export function StoreRanks() {
                 <td className="py-3 px-3 text-zinc-500">-</td>
                 <td className="py-3 px-3 text-zinc-500">-</td>
                 <td className="py-3 px-3 text-amber-400">Every 15 days</td>
-                <td className="py-3 px-3 text-[#ff4545]">Every 15 days</td>
+                <td className="py-3 px-3 text-nx-brand-2">Every 15 days</td>
                 <td className="py-3 px-3 text-pink-400">Every 15 days</td>
               </tr>
               <tr>
@@ -441,7 +441,7 @@ export function StoreRanks() {
                 <td className="py-3 px-3 text-blue-400">Diamond (better ench.)</td>
                 <td className="py-3 px-3 text-cyan-400">Diamond (full ench.)</td>
                 <td className="py-3 px-3 text-amber-400">Netherite (semi-full)</td>
-                <td className="py-3 px-3 text-[#ff4545]">Netherite (full ench.)</td>
+                <td className="py-3 px-3 text-nx-brand-2">Netherite (full ench.)</td>
                 <td className="py-3 px-3 text-pink-400">Fully custom</td>
               </tr>
             </tbody>
@@ -455,7 +455,7 @@ export function StoreRanks() {
         onOpenChange={(open) => !open && setSelectedRank(null)}
       >
         {selectedRank && (
-          <DialogContent className="rounded-2xl bg-[#111115] border border-white/10 text-white max-w-lg p-6 sm:p-8">
+          <DialogContent className="rounded-2xl bg-nx-panel border border-white/10 text-white max-w-lg p-6 sm:p-8">
             <DialogHeader>
               <div className="flex items-center justify-between mb-2">
                 <span className={`rounded-full text-xs font-semibold px-3 py-1 bg-white/[0.04] border border-white/[0.08] ${selectedRank.color}`}>
@@ -494,7 +494,7 @@ export function StoreRanks() {
                 <div className="rounded-xl bg-black/20 border border-white/[0.06] p-3.5 space-y-1.5 text-xs text-zinc-300">
                   {selectedRank.pvpKit.map((item, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff2e2e]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-nx-brand" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -535,7 +535,7 @@ export function StoreRanks() {
         onOpenChange={(open) => !open && !checkoutLoading && setBuyRank(null)}
       >
         {buyRank && (
-          <DialogContent className="rounded-2xl bg-[#111115] border border-white/10 text-white max-w-md p-6 sm:p-8">
+          <DialogContent className="rounded-2xl bg-nx-panel border border-white/10 text-white max-w-md p-6 sm:p-8">
             <DialogHeader>
               <DialogTitle className={`font-heading text-xl font-bold ${buyRank.color}`}>
                 {buyRank.name} checkout
@@ -568,7 +568,7 @@ export function StoreRanks() {
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
                   disabled={checkoutLoading}
-                  className="mt-0.5 accent-[#ff2e2e]"
+                  className="mt-0.5 accent-nx-brand"
                 />
                 <span>This is my exact IGN — ranks can&apos;t be transferred after delivery.</span>
               </label>
@@ -583,7 +583,7 @@ export function StoreRanks() {
               <button
                 type="submit"
                 disabled={checkoutLoading}
-                className="rounded-full w-full py-3 bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
+                className="rounded-full w-full py-3 bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
               >
                 {checkoutLoading ? (
                   <>
@@ -611,7 +611,7 @@ export function StoreRanks() {
         onOpenChange={(open) => setCustomTicketOpen(open)}
       >
         {customTicketOpen && (
-          <DialogContent className="rounded-2xl bg-[#111115] border border-white/10 text-white max-w-md p-6 sm:p-8">
+          <DialogContent className="rounded-2xl bg-nx-panel border border-white/10 text-white max-w-md p-6 sm:p-8">
             <DialogHeader>
               <DialogTitle className="font-heading text-xl font-bold text-pink-400">
                 Custom rank request

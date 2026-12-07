@@ -66,9 +66,9 @@ export function Vote() {
           {REWARDS.map((reward) => (
             <div
               key={reward.label}
-              className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-5 hover:bg-white/[0.04] transition-colors text-center flex flex-col items-center gap-2.5 group"
+              className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-5 hover:bg-white/[0.04] transition-colors text-center flex flex-col items-center gap-2.5 group"
             >
-              <div className="rounded-xl w-12 h-12 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center text-[#ff4545] group-hover:scale-105 transition-transform">
+              <div className="rounded-xl w-12 h-12 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center text-nx-brand-2 group-hover:scale-105 transition-transform">
                 <reward.icon className="w-5 h-5" />
               </div>
               <span className="font-heading font-bold text-white text-sm sm:text-[15px]">
@@ -85,16 +85,16 @@ export function Vote() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="rounded-3xl relative bg-[#111114]/90 border border-white/[0.08] p-8 sm:p-12 text-center overflow-hidden"
+          className="rounded-3xl relative bg-nx-panel/90 border border-white/[0.08] p-8 sm:p-12 text-center overflow-hidden"
         >
-          <div className="absolute -top-16 -right-16 w-64 h-64 bg-[#ff2e2e]/15 blur-[90px] rounded-full pointer-events-none" />
+          <div className="absolute -top-16 -right-16 w-64 h-64 bg-nx-brand/15 blur-[90px] rounded-full pointer-events-none" />
 
-          <div className="rounded-full w-14 h-14 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center mx-auto mb-5 text-[#ff2e2e]">
+          <div className="rounded-full w-14 h-14 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center mx-auto mb-5 text-nx-brand">
             <Trophy className="w-7 h-7" />
           </div>
 
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
-            Vote, unlock rewards.<br /><span className="text-[#ff4545]">Repeat every 24 hours.</span>
+            Vote, unlock rewards.<br /><span className="text-nx-brand-2">Repeat every 24 hours.</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-7">
             One click, no download — vote for NexCoreMC on Minecraft-MP and your rewards land in-game automatically.
@@ -105,7 +105,7 @@ export function Vote() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleVoteClick}
-            className="rounded-full inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#ff2e2e] hover:bg-[#ff4545] text-white font-semibold text-sm cursor-pointer transition-colors"
+            className="rounded-full inline-flex items-center gap-2.5 px-7 py-3.5 bg-nx-brand hover:bg-nx-brand-2 text-white font-semibold text-sm cursor-pointer transition-colors"
           >
             <span>Vote now on Minecraft-MP</span>
             <ExternalLink className="w-4 h-4" />
@@ -126,10 +126,10 @@ export function Vote() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-2xl bg-[#111114]/70 border border-white/[0.08] p-6 relative"
+              className="rounded-2xl bg-nx-panel/70 border border-white/[0.08] p-6 relative"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="rounded-lg w-9 h-9 bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-[#ff4545] shrink-0">
+                <div className="rounded-lg w-9 h-9 bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-nx-brand-2 shrink-0">
                   <step.icon className="w-4 h-4" />
                 </div>
                 <span className="text-xs text-zinc-500">

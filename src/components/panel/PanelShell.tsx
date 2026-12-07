@@ -65,12 +65,12 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
   const onApplications = pathname?.startsWith("/panel/applications");
 
   return (
-    <div className="pt-32 pb-16 relative bg-[#09090b] min-h-screen selection:bg-[#ff2e2e]/30 selection:text-white">
+    <div className="pt-32 pb-16 relative bg-nx-page min-h-screen selection:bg-nx-brand/30 selection:text-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
         {/* Sidebar */}
         <aside className="hidden lg:flex flex-col h-[calc(100vh-8rem)] sticky top-32 pb-8">
           <div className="flex items-center gap-2.5 px-1 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-[#ff2e2e] flex items-center justify-center text-white font-bold text-sm shrink-0">N</div>
+            <div className="w-8 h-8 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-sm shrink-0">N</div>
             <div className="min-w-0">
               <div className="text-white text-sm font-semibold truncate">NexCoreMC</div>
               <div className="text-zinc-500 text-[11px] truncate">Staff panel</div>
@@ -101,7 +101,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
                     <span>Staff Applications</span>
                   </span>
                   {!!pendingCount && (
-                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#ff2e2e] text-white text-[11px] font-semibold">
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-nx-brand text-white text-[11px] font-semibold">
                       {pendingCount}
                     </span>
                   )}
@@ -143,7 +143,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
 
           <div className="pt-4 mt-4 border-t border-white/[0.06]">
             <div className="flex items-center gap-2.5 px-2 py-2">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-[#ff2e2e]/15 text-[#ff4545]">S</div>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-nx-brand/15 text-nx-brand-2">S</div>
               <div className="min-w-0">
                 <div className="text-white text-xs font-medium truncate">Staff</div>
                 <div className="text-zinc-500 text-[11px] truncate">Full access</div>
@@ -167,7 +167,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
         <div className="min-w-0">
           <div className="flex lg:hidden items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#ff2e2e] flex items-center justify-center text-white font-bold text-xs">N</div>
+              <div className="w-7 h-7 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-xs">N</div>
               <span className="text-white text-sm font-semibold">Staff panel</span>
             </div>
             <div className="flex items-center gap-2">

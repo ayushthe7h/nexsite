@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function HowToJoinPage() {
   return (
-    <div className="pt-32 pb-24 relative selection:bg-[#ff2e2e]/30 selection:text-white">
+    <div className="pt-32 pb-24 relative selection:bg-nx-brand/30 selection:text-white">
       {/* Page Header Banner */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-8">
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6">
@@ -21,16 +21,16 @@ export default function HowToJoinPage() {
             <span>Home</span>
           </Link>
           <span className="text-zinc-600">/</span>
-          <span className="text-[#ff4545] font-semibold">How to Join</span>
+          <span className="text-nx-brand-2 font-semibold">How to Join</span>
         </div>
 
         <div className="text-center max-w-3xl mx-auto">
-          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 text-[#ff4545] text-sm font-medium mb-5">
+          <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-nx-brand/10 border border-nx-brand/20 text-nx-brand-2 text-sm font-medium mb-5">
             <Play className="w-3.5 h-3.5" />
             <span>Connection tutorial</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-            How to<br /><span className="text-[#ff4545]">join the server</span>
+            How to<br /><span className="text-nx-brand-2">join the server</span>
           </h1>
           <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
             Connect in seconds from any device. We support all modern Minecraft Java Edition versions alongside full Bedrock / MCPE cross-play.
@@ -43,9 +43,9 @@ export default function HowToJoinPage() {
 
       {/* Connection FAQ Quick Card */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-16">
-        <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="rounded-xl w-12 h-12 bg-[#ff2e2e]/10 border border-[#ff2e2e]/20 flex items-center justify-center text-[#ff2e2e] shrink-0">
+            <div className="rounded-xl w-12 h-12 bg-nx-brand/10 border border-nx-brand/20 flex items-center justify-center text-nx-brand shrink-0">
               <HelpCircle className="w-6 h-6" />
             </div>
             <div>

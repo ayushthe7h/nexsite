@@ -16,16 +16,16 @@ export function StoreGate({ children }: { children: React.ReactNode }) {
   if (settings.storeOpen) return <>{children}</>;
 
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-[#09090b]">
+    <div className="pt-32 pb-24 px-4 sm:px-6 relative min-h-[85vh] flex items-center justify-center bg-nx-page">
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-md p-8 rounded-2xl bg-[#111114] border border-white/10 relative overflow-hidden text-center"
+        className="w-full max-w-md p-8 rounded-2xl bg-nx-panel border border-white/10 relative overflow-hidden text-center"
       >
-        <div className="absolute top-0 right-0 w-56 h-56 bg-[#ff2e2e]/10 blur-[90px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-56 h-56 bg-nx-brand/10 blur-[90px] rounded-full pointer-events-none" />
 
-        <div className="w-14 h-14 rounded-2xl bg-[#ff2e2e]/10 border border-[#ff2e2e]/25 flex items-center justify-center mx-auto mb-5 text-[#ff4545]">
+        <div className="w-14 h-14 rounded-2xl bg-nx-brand/10 border border-nx-brand/25 flex items-center justify-center mx-auto mb-5 text-nx-brand-2">
           <Lock className="w-6 h-6" />
         </div>
 

@@ -50,8 +50,8 @@ export function Hero() {
       className="relative min-h-[calc(100vh-104px)] pt-32 pb-20 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Dynamic Ambient Spotlights & Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[480px] bg-[#ff2e2e]/14 blur-[160px] rounded-full pointer-events-none animate-pulse-glow" />
-      <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] bg-[#b91c1c]/12 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[480px] bg-nx-brand/14 blur-[160px] rounded-full pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] bg-nx-brand-dark/12 blur-[130px] rounded-full pointer-events-none" />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 w-full flex flex-col items-center text-center relative z-10">
         {/* Top Region Pill + Live Status Pill */}
@@ -62,7 +62,7 @@ export function Hero() {
           className="mb-7 flex flex-wrap items-center justify-center gap-2.5"
         >
           <div className="rounded-full inline-flex items-center gap-2 px-3.5 py-2 bg-white/[0.04] border border-white/[0.08] text-zinc-300 text-sm">
-            <span className="w-2 h-2 rounded-full bg-[#ff2e2e] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-nx-brand animate-pulse" />
             <span>India server network</span>
           </div>
           <LiveStatusBadge />
@@ -75,7 +75,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="relative mb-6 group"
         >
-          <div className="absolute inset-0 bg-[#ff2e2e]/25 blur-3xl rounded-full pointer-events-none -z-10 group-hover:bg-[#ff2e2e]/40 transition-all duration-500" />
+          <div className="absolute inset-0 bg-nx-brand/25 blur-3xl rounded-full pointer-events-none -z-10 group-hover:bg-nx-brand/40 transition-all duration-500" />
           <Image
             src="/logo.png"
             alt="NexCore MC Official Logo"
@@ -95,7 +95,7 @@ export function Hero() {
         >
           India&apos;s premier
           <br />
-          <span className="text-[#ff4545]">Minecraft network</span>
+          <span className="text-nx-brand-2">Minecraft network</span>
         </motion.h1>
 
         {/* Tagline / Subtitle */}
@@ -114,7 +114,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          className="w-full max-w-xl rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-5 sm:p-6 mb-9 text-left relative"
+          className="w-full max-w-xl rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-5 sm:p-6 mb-9 text-left relative"
         >
           {/* Top terminal bar */}
           <div className="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
@@ -137,7 +137,7 @@ export function Hero() {
               <span className="text-[11px] text-zinc-500 mb-1.5">
                 Server IP
               </span>
-              <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-wide selection:bg-[#ff2e2e]/40">
+              <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-wide selection:bg-nx-brand/40">
                 nexcoremc.in
               </span>
               <span className="text-xs text-zinc-400 mt-1.5 font-mono">
@@ -148,7 +148,7 @@ export function Hero() {
             <div className="flex sm:flex-col gap-2.5 shrink-0">
               <button
                 onClick={handleCopyJava}
-                className="rounded-full flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#ff2e2e] hover:bg-[#ff4545] text-white text-sm font-semibold cursor-pointer transition-colors"
+                className="rounded-full flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 bg-nx-brand hover:bg-nx-brand-2 text-white text-sm font-semibold cursor-pointer transition-colors"
               >
                 {copiedJava ? (
                   <>
@@ -192,7 +192,7 @@ export function Hero() {
         >
           <Link
             href="/how-to-join"
-            className="rounded-full inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#ff2e2e] hover:bg-[#ff4545] text-white font-semibold text-sm transition-colors"
+            className="rounded-full inline-flex items-center gap-2.5 px-6 py-3.5 bg-nx-brand hover:bg-nx-brand-2 text-white font-semibold text-sm transition-colors"
           >
             <Play className="w-4 h-4 fill-white" />
             <span>How to join</span>

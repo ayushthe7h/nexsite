@@ -156,7 +156,7 @@ function ApplicationsList() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-4 sm:p-5 mb-5">
+      <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-4 sm:p-5 mb-5">
         <div className="flex flex-col sm:flex-row gap-3 mb-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -165,7 +165,7 @@ function ApplicationsList() {
               value={filters.q}
               onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
               placeholder="Search by Discord, IGN, or App ID (e.g. NC-00042)"
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-nx-brand/60 transition-colors"
             />
           </div>
           <button
@@ -202,21 +202,21 @@ function ApplicationsList() {
             value={filters.season}
             onChange={(e) => setFilters((f) => ({ ...f, season: e.target.value }))}
             placeholder="Season (e.g. Season 1)"
-            className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff2e2e]/60 transition-colors"
+            className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-nx-brand/60 transition-colors"
           />
           <div className="flex items-center gap-1.5">
             <input
               type="date"
               value={filters.from}
               onChange={(e) => setFilters((f) => ({ ...f, from: e.target.value }))}
-              className="w-full px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff2e2e]/60 transition-colors [color-scheme:dark]"
+              className="w-full px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-nx-brand/60 transition-colors [color-scheme:dark]"
               title="From date"
             />
             <input
               type="date"
               value={filters.to}
               onChange={(e) => setFilters((f) => ({ ...f, to: e.target.value }))}
-              className="w-full px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff2e2e]/60 transition-colors [color-scheme:dark]"
+              className="w-full px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-nx-brand/60 transition-colors [color-scheme:dark]"
               title="To date"
             />
           </div>
@@ -231,7 +231,7 @@ function ApplicationsList() {
       )}
 
       {rows && rows.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-20 text-center text-zinc-500 rounded-2xl bg-[#111114]/90 border border-white/[0.08]">
+        <div className="flex flex-col items-center justify-center py-20 text-center text-zinc-500 rounded-2xl bg-nx-panel/90 border border-white/[0.08]">
           <Inbox className="w-8 h-8 mb-3 opacity-50" />
           <p className="text-sm">No applications match these filters.</p>
         </div>
@@ -243,7 +243,7 @@ function ApplicationsList() {
             <Link
               key={app.id}
               href={`/panel/applications/${app.id}`}
-              className="flex flex-wrap items-center gap-3 sm:gap-4 p-4 rounded-xl bg-[#111114]/90 border border-white/[0.08] hover:border-white/20 transition-colors"
+              className="flex flex-wrap items-center gap-3 sm:gap-4 p-4 rounded-xl bg-nx-panel/90 border border-white/[0.08] hover:border-white/20 transition-colors"
             >
               <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium border shrink-0 ${STATUS_BADGE[app.status] ?? "bg-white/[0.04] border-white/10 text-zinc-300"}`}>
                 {labelFor(STATUS_OPTIONS, app.status)}
@@ -305,13 +305,13 @@ function FilterSelect({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff2e2e]/60 transition-colors appearance-none cursor-pointer"
+      className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-nx-brand/60 transition-colors appearance-none cursor-pointer"
     >
-      <option value="" className="bg-[#111114]">
+      <option value="" className="bg-nx-panel">
         {placeholder}
       </option>
       {options.map((opt) => (
-        <option key={opt.value} value={opt.value} className="bg-[#111114]">
+        <option key={opt.value} value={opt.value} className="bg-nx-panel">
           {opt.label}
         </option>
       ))}

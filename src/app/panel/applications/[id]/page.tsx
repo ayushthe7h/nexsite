@@ -204,7 +204,7 @@ function ApplicationDetail() {
       <div className="text-center py-24">
         <AlertTriangle className="w-8 h-8 text-zinc-600 mx-auto mb-3" />
         <p className="text-zinc-400 text-sm mb-4">That application doesn&apos;t exist (it may have been deleted).</p>
-        <Link href="/panel/applications" className="text-[#ff4545] text-sm hover:underline">
+        <Link href="/panel/applications" className="text-nx-brand-2 text-sm hover:underline">
           Back to all applications
         </Link>
       </div>
@@ -258,7 +258,7 @@ function ApplicationDetail() {
       </div>
 
       {/* Status actions */}
-      <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-5 mb-5">
+      <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-5 mb-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="text-xs text-zinc-500">
             {app.reviewedBy ? (
@@ -276,7 +276,7 @@ function ApplicationDetail() {
               type="text"
               value={staffName}
               onChange={(e) => updateStaffName(e.target.value)}
-              className="w-28 px-2 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff2e2e]/60"
+              className="w-28 px-2 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-nx-brand/60"
             />
           </div>
         </div>
@@ -346,7 +346,7 @@ function ApplicationDetail() {
 
         {/* Notes */}
         <div>
-          <div className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-5 sticky top-32">
+          <div className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-5 sticky top-32">
             <h3 className="text-white font-semibold text-sm mb-1">Internal notes</h3>
             <p className="text-zinc-500 text-xs mb-4">Visible only to staff — never shown to the applicant.</p>
 
@@ -369,12 +369,12 @@ function ApplicationDetail() {
                 onChange={(e) => setNewNote(e.target.value)}
                 placeholder="Add a note for other staff..."
                 rows={3}
-                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs placeholder-zinc-600 focus:outline-none focus:border-[#ff2e2e]/60 transition-colors resize-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs placeholder-zinc-600 focus:outline-none focus:border-nx-brand/60 transition-colors resize-none"
               />
               <button
                 onClick={addNote}
                 disabled={savingNote || !newNote.trim()}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ff2e2e] hover:bg-[#ff4545] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-nx-brand hover:bg-nx-brand-2 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 {savingNote ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                 Add note
@@ -389,7 +389,7 @@ function ApplicationDetail() {
 
 function AnswerSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl bg-[#111114]/90 border border-white/[0.08] p-6">
+    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl bg-nx-panel/90 border border-white/[0.08] p-6">
       <h3 className="text-white font-semibold text-[15px] mb-4 pb-4 border-b border-white/[0.06]">{title}</h3>
       <div>{children}</div>
     </motion.section>

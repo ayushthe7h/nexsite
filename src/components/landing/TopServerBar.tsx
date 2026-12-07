@@ -30,7 +30,7 @@ export function TopServerBar() {
   };
 
   return (
-    <div className="w-full bg-[#0a0a0c] border-b border-white/[0.06] text-xs text-zinc-300 py-1.5 px-3 sm:px-6 z-50 select-none relative">
+    <div className="w-full bg-nx-page border-b border-white/[0.06] text-xs text-zinc-300 py-1.5 px-3 sm:px-6 z-50 select-none relative">
       <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
         {/* Left: Server Status Indicator & IP with copy */}
         <div className="flex items-center gap-2 flex-wrap">
@@ -55,7 +55,7 @@ export function TopServerBar() {
             <span className="text-[11px] text-zinc-500">
               IP:
             </span>
-            <span className="font-mono font-semibold text-white group-hover:text-[#ff4545] transition-colors">
+            <span className="font-mono font-semibold text-white group-hover:text-nx-brand-2 transition-colors">
               {settings.serverIp}
             </span>
             {copied ? (
@@ -72,7 +72,7 @@ export function TopServerBar() {
 
           {/* Real-time Players Count (Online and Max) */}
           <div className="rounded-full flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.03] border border-white/[0.06]">
-            <Users className="w-3 h-3 text-[#ff4545]" />
+            <Users className="w-3 h-3 text-nx-brand-2" />
             <span className="font-mono font-semibold text-white">
               {status.onlinePlayers}
             </span>

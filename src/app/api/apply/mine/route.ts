@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { getDb, isDbConfigured } from "@/lib/db";
 import { staffApplications } from "@/lib/schema";
 import { getSession } from "@/lib/discord-auth";
@@ -20,6 +20,15 @@ export async function GET(req: NextRequest) {
 
   try {
     const db = getDb()!;
+
+    // Applications sent before "Login with Discord" existed have no Discord
+    // id, only the username that was typed in. Claim any that match this
+    // account's username so they show up here (and can get the approval DM).
+    await db
+      .update(staffApplications)
+      .set({ discordUserId: session.id })
+      .where(and(isNull(staffApplications.discordUserId), eq(staffApplications.discordUsername, session.username.toLowerCase())));
+
     const rows = await db
       .select({
         id: staffApplications.id,

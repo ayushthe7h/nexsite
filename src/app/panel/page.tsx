@@ -175,7 +175,25 @@ export default function AdminPanelPage() {
   const [changePasswordError, setChangePasswordError] = useState<string>("");
   const [changePasswordLoading, setChangePasswordLoading] = useState<boolean>(false);
 
+  // The passcode saved in this browser was rejected by the server (it was
+  // changed, e.g. from another device) - sign out with a clear message
+  // instead of letting every save silently fail.
+  function signOutStalePasscode() {
+    setIsAuthenticated(false);
+    setAdminPasscode(null);
+    try {
+      localStorage.removeItem("nexcore_panel_auth");
+    } catch {
+      // Ignore
+    }
+    setAuthError("Your saved staff passcode no longer works (it may have been changed). Sign in again with the current one.");
+  }
+
   useEffect(() => {
+    if (saveError && /passcode/i.test(saveError)) {
+      signOutStalePasscode();
+      return;
+    }
     if (saveError) {
       showToast("Save failed", saveError);
     }
@@ -199,7 +217,10 @@ export default function AdminPanelPage() {
     fetch(`/api/apply/stats?season=${encodeURIComponent(siteSettings.currentSeason)}`, {
       headers: { "x-staff-passcode": adminPasscode },
     })
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (res.status === 401 && !cancelled) signOutStalePasscode();
+        return res.ok ? res.json() : null;
+      })
       .then((data) => {
         if (!cancelled && data) setAppStats(data);
       })

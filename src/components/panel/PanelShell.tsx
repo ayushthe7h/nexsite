@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
+import { reportStaffAuthExpired } from "@/lib/staff-session-client";
 
 const SETTINGS_NAV_ITEMS = [
   { id: "maintenance", label: "Maintenance", icon: <Power className="w-4 h-4" /> },
@@ -45,7 +46,10 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
     fetch(`/api/apply/stats?season=${encodeURIComponent(settings.currentSeason)}`, {
       headers: { "x-staff-passcode": adminPasscode },
     })
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (res.status === 401) reportStaffAuthExpired();
+        return res.ok ? res.json() : null;
+      })
       .then((data) => {
         if (!cancelled && data) setPendingCount(data.pending ?? 0);
       })

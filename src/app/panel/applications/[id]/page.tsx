@@ -21,6 +21,7 @@ import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
 import { StaffGate } from "@/components/panel/StaffGate";
 import { PanelShell } from "@/components/panel/PanelShell";
+import { reportStaffAuthExpired } from "@/lib/staff-session-client";
 import {
   STATUS_OPTIONS,
   PLATFORM_OPTIONS,
@@ -100,11 +101,19 @@ function ApplicationDetail() {
     setNotFound(false);
     try {
       const res = await fetch(`/api/apply/${id}`, { headers: { "x-staff-passcode": adminPasscode } });
+      if (res.status === 401) {
+        reportStaffAuthExpired();
+        return;
+      }
       if (res.status === 404) {
         setNotFound(true);
         return;
       }
       const data = await res.json();
+      if (!res.ok) {
+        showToast("Couldn't load", data.error || "Try refreshing the page.");
+        return;
+      }
       setApp(data.application);
       setNotes(data.notes ?? []);
       setNeighbors(data.neighbors ?? { prevId: null, nextId: null });
@@ -130,6 +139,10 @@ function ApplicationDetail() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ passcode: adminPasscode, status, reviewedBy: staffName }),
       });
+      if (res.status === 401) {
+        reportStaffAuthExpired();
+        return;
+      }
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setApp(data.application);
@@ -160,6 +173,10 @@ function ApplicationDetail() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ passcode: adminPasscode, adminName: staffName, note: newNote }),
       });
+      if (res.status === 401) {
+        reportStaffAuthExpired();
+        return;
+      }
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setNotes((n) => [...n, data.note]);
@@ -184,6 +201,11 @@ function ApplicationDetail() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ passcode: adminPasscode, confirm: true }),
       });
+      if (res.status === 401) {
+        reportStaffAuthExpired();
+        setDeleting(false);
+        return;
+      }
       if (res.ok) {
         showToast("Application deleted", `${formatApplicationId(app.id)} was removed.`);
         router.push("/panel/applications");

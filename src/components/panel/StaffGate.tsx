@@ -12,6 +12,7 @@ import { Lock, AlertTriangle } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
 import confetti from "canvas-confetti";
+import { STAFF_AUTH_EXPIRED_EVENT } from "@/lib/staff-session-client";
 
 export function StaffGate({ children }: { children: React.ReactNode }) {
   const { setAdminPasscode } = useSiteSettings();
@@ -25,10 +26,28 @@ export function StaffGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setIsAuthenticated(localStorage.getItem("nexcore_panel_auth") === "true");
+      setIsAuthenticated(
+        localStorage.getItem("nexcore_panel_auth") === "true" && Boolean(localStorage.getItem("nexcore_panel_passcode"))
+      );
     }
     setChecked(true);
   }, []);
+
+  // A staff API call was rejected - the saved passcode is out of date.
+  useEffect(() => {
+    const onExpired = () => {
+      setIsAuthenticated(false);
+      setAdminPasscode(null);
+      try {
+        localStorage.removeItem("nexcore_panel_auth");
+      } catch {
+        // Ignore
+      }
+      setAuthError("Your saved staff passcode no longer works (it may have been changed). Sign in again with the current one.");
+    };
+    window.addEventListener(STAFF_AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(STAFF_AUTH_EXPIRED_EVENT, onExpired);
+  }, [setAdminPasscode]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

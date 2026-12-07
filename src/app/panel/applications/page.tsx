@@ -8,6 +8,7 @@ import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 import { useToastNotification } from "@/components/landing/ToastContext";
 import { StaffGate } from "@/components/panel/StaffGate";
 import { PanelShell } from "@/components/panel/PanelShell";
+import { reportStaffAuthExpired } from "@/lib/staff-session-client";
 import {
   STATUS_OPTIONS,
   PLATFORM_OPTIONS,
@@ -75,6 +76,7 @@ function ApplicationsList() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     setPage(1);
@@ -87,14 +89,28 @@ function ApplicationsList() {
     const params = buildParams(filters, { page: String(page), pageSize: String(PAGE_SIZE) });
     const timer = setTimeout(() => {
       fetch(`/api/apply?${params.toString()}`, { headers: { "x-staff-passcode": adminPasscode } })
-        .then((res) => res.json())
-        .then((json) => {
+        .then(async (res) => {
+          const json = await res.json().catch(() => ({}));
           if (cancelled) return;
+          if (res.status === 401) {
+            reportStaffAuthExpired();
+            return;
+          }
+          if (!res.ok) {
+            setLoadError(json.error || "Couldn't load applications.");
+            setRows([]);
+            setTotal(0);
+            return;
+          }
+          setLoadError("");
           setRows(json.applications ?? []);
           setTotal(json.total ?? 0);
         })
         .catch(() => {
-          if (!cancelled) setRows([]);
+          if (!cancelled) {
+            setLoadError("Couldn't reach the server — check your connection.");
+            setRows([]);
+          }
         })
         .finally(() => {
           if (!cancelled) setLoading(false);
@@ -112,6 +128,10 @@ function ApplicationsList() {
     try {
       const params = buildParams(filters);
       const res = await fetch(`/api/apply/export?${params.toString()}`, { headers: { "x-staff-passcode": adminPasscode } });
+      if (res.status === 401) {
+        reportStaffAuthExpired();
+        return;
+      }
       if (!res.ok) {
         showToast("Export failed", "Try again in a moment.");
         return;
@@ -230,7 +250,11 @@ function ApplicationsList() {
         </div>
       )}
 
-      {rows && rows.length === 0 && (
+      {loadError && (
+        <div className="mb-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{loadError}</div>
+      )}
+
+      {rows && rows.length === 0 && !loadError && (
         <div className="flex flex-col items-center justify-center py-20 text-center text-zinc-500 rounded-2xl bg-nx-panel/90 border border-white/[0.08]">
           <Inbox className="w-8 h-8 mb-3 opacity-50" />
           <p className="text-sm">No applications match these filters.</p>

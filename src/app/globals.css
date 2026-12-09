@@ -487,3 +487,44 @@ html.nx-intro-active body {
 @media (prefers-reduced-motion: reduce) {
   .nx-petal, .nx-twinkle, .nx-float { animation: none; }
 }
+
+/* Intro card details */
+.nx-intro-card {
+  animation: nx-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes nx-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.nx-intro-leaving .nx-intro-card {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0;
+  transform: scale(1.06);
+}
+.nx-orbit {
+  animation: nx-orbit 7s linear infinite;
+}
+@keyframes nx-orbit {
+  to { transform: rotate(360deg); }
+}
+.nx-intro-logo {
+  animation: nx-logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both, nx-float 5s ease-in-out 1s infinite;
+}
+@keyframes nx-logo-in {
+  from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+.nx-intro-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: nx-shimmer 1.1s linear infinite;
+}
+@keyframes nx-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-intro-card, .nx-orbit, .nx-intro-logo, .nx-intro-bar::after { animation: none; }
+}

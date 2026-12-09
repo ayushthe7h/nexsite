@@ -2,11 +2,11 @@
 
 // Home page intro: a NexCoreMC world generates in front of you (~5s).
 //
-//   0.0s  chunk map spirals out, like Minecraft's world-gen screen
+//   0.0s  glass card with the logo; its ring fills as the world builds
+//   0.0s  chunk map spirals out behind it, like Minecraft's world-gen screen
 //   0.9s  terrain builds block by block from the centre outwards -
 //         bedrock, stone with ores, dirt, red grass like the logo planet
 //   2.4s  sakura trees grow, a torii gate goes up, petals start drifting
-//   2.6s  the NexCoreMC logo assembles pixel by pixel in the sky
 //   3.9s  the whole world breaks into blocks and falls away -> site
 //
 // Plays on every full load of the home page (not on other pages, not on
@@ -15,19 +15,12 @@
 // (.nx-intro in globals.css) hides it even if this script never runs.
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Gamepad2, MapPin, Radio } from "lucide-react";
+import { useServerStatus } from "@/lib/useServerStatus";
 
 const BUILD_MS = 3900;
 const EXIT_MS = 700;
 
-const STATUS: [number, string][] = [
-  [0, "Generating chunks…"],
-  [0.2, "Shaping terrain…"],
-  [0.4, "Placing ores…"],
-  [0.58, "Growing sakura trees…"],
-  [0.72, "Raising the torii gate…"],
-  [0.86, "Spawning NexCoreMC…"],
-  [0.98, "World ready!"],
-];
 
 const C = {
   bedrock: ["#141414", "#1f1f1f", "#0d0d0d"],
@@ -51,10 +44,10 @@ export function IntroLoader() {
   // Decided once, on the first (full) page load only.
   const [visible, setVisible] = useState(pathname === "/");
   const [pct, setPct] = useState(0);
-  const [status, setStatus] = useState(STATUS[0][1]);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const skipRef = useRef<() => void>(() => {});
+  const server = useServerStatus();
 
   useEffect(() => {
     if (!visible) return;
@@ -72,7 +65,6 @@ export function IntroLoader() {
 
     if (reduce) {
       setPct(100);
-      setStatus("Welcome to NexCoreMC");
       const t1 = setTimeout(() => setLeaving(true), 700);
       const t2 = setTimeout(finish, 1100);
       skipRef.current = finish;
@@ -155,7 +147,6 @@ export function IntroLoader() {
     const spacing = mobile ? 7 : 11;
     for (let c = 3; c < cols - 3; c += spacing + Math.floor(Math.random() * 5)) {
       if (Math.abs(c - centre * 1.3) < 6) continue; // keep the torii spot clear
-      if (Math.abs(c - centre) < (mobile ? 3 : 5)) continue; // nothing grows over the logo
       treeCols.push(c);
     }
     treeCols.forEach((c, i) => {
@@ -183,27 +174,9 @@ export function IntroLoader() {
     for (let k = 0; k <= 6; k++) toriiParts.push([k, -5 + 0, C.torii]);
     toriiParts.forEach(([dx, dy, color], i) => deco.push({ x: (tc + dx) * B, y: tBase + dy * B, color, at: 2900 + i * 22 }));
 
-    // ---- 4. logo pixel reveal ---------------------------------------------
-    const logo = new Image();
-    logo.src = "/logo.png";
-    let logoReady = false;
-    let logoCells: { sx: number; sy: number; at: number }[] = [];
-    let logoW = 0;
-    let logoH = 0;
-    const lp = mobile ? 8 : 10;
-    logo.onload = () => {
-      logoW = Math.min(W * 0.62, H * 0.34, 330);
-      logoH = logoW * (logo.height / logo.width);
-      logoCells = [];
-      for (let y = 0; y < logoH; y += lp) {
-        for (let x = 0; x < logoW; x += lp) {
-          const d = Math.hypot(x - logoW / 2, y - logoH / 2) / (logoW / 2);
-          logoCells.push({ sx: x, sy: y, at: 2550 + d * 450 + Math.random() * 300 });
-        }
-      }
-      logoReady = true;
-    };
-    const logoCY = Math.max(groundTop * 0.42, 120);
+    // The logo itself lives in the glass card (DOM) - the canvas only adds
+    // the red planet glow behind it.
+    const logoCY = H * 0.44;
 
     // ---- 5. sky: stars + petals ----------------------------------------------
     const stars = Array.from({ length: mobile ? 40 : 90 }, () => ({
@@ -271,29 +244,15 @@ export function IntroLoader() {
       }
 
       // red planet glow behind the logo
-      const glowA = Math.min(1, Math.max(0, (t - 2450) / 800));
+      const glowA = Math.min(1, Math.max(0, (t - 500) / 1200));
       if (glowA > 0) {
         const r = Math.min(W, H) * 0.42;
         const g = ctx.createRadialGradient(W / 2, logoCY, 0, W / 2, logoCY, r);
-        g.addColorStop(0, `rgba(255,46,46,${0.38 * glowA})`);
+        g.addColorStop(0, `rgba(255,46,46,${0.3 * glowA})`);
         g.addColorStop(1, "rgba(255,46,46,0)");
         ctx.globalAlpha = 1;
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
-      }
-
-      if (logoReady) {
-        const lx = W / 2 - logoW / 2;
-        const ly = logoCY - logoH / 2 + Math.sin(t / 450) * 3;
-        const sx = logo.width / logoW;
-        const sy = logo.height / logoH;
-        for (const c of logoCells) {
-          const k = (t - c.at) / 220;
-          if (k <= 0) continue;
-          const e = easeOut(k);
-          ctx.globalAlpha = Math.min(1, k * 1.4);
-          ctx.drawImage(logo, c.sx * sx, c.sy * sy, lp * sx, lp * sy, lx + c.sx, ly + c.sy - (1 - e) * 16, lp + 0.6, lp + 0.6);
-        }
       }
 
       for (const b of blocks) drawBlock(b, t, B * 3);
@@ -326,7 +285,6 @@ export function IntroLoader() {
       exitAt = now;
       setLeaving(true);
       setPct(100);
-      setStatus("World ready!");
       // One frozen copy of the frame; each falling block draws its own
       // square of it (no per-block canvases - keeps slow phones smooth).
       snap = document.createElement("canvas");
@@ -355,9 +313,6 @@ export function IntroLoader() {
         if (rounded !== lastPct) {
           lastPct = rounded;
           setPct(rounded);
-          let s = STATUS[0][1];
-          for (const [at, label] of STATUS) if (p >= at) s = label;
-          setStatus(s);
         }
         if (t >= BUILD_MS) beginExit(now);
       } else {
@@ -398,8 +353,27 @@ export function IntroLoader() {
 
   if (!visible) return null;
 
-  const segments = 20;
-  const filled = Math.round((pct / 100) * segments);
+  const live = !server.loading && server.online;
+  const label =
+    pct >= 100
+      ? "World ready — welcome!"
+      : pct < 18
+        ? "Generating chunks…"
+        : pct < 36
+          ? "Shaping terrain…"
+          : pct < 52
+            ? "Placing ores…"
+            : pct < 70
+              ? live
+                ? `Found ${server.onlinePlayers} players online`
+                : "Syncing live player data…"
+              : pct < 86
+                ? "Growing sakura trees…"
+                : "Raising the torii gate…";
+
+  // Progress ring around the logo.
+  const R = 74;
+  const circ = 2 * Math.PI * R;
 
   return (
     <div
@@ -407,28 +381,98 @@ export function IntroLoader() {
       onClick={() => skipRef.current()}
       role="status"
       aria-live="polite"
-      aria-label="Loading NexCoreMC"
+      aria-label={`Loading NexCoreMC, ${pct}%`}
     >
       <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
-      <div className="nx-intro-ui absolute inset-x-0 bottom-[9vh] flex justify-center px-4 pointer-events-none [--color-white:#fff] [--color-zinc-300:#d4d4d8]">
-        <div className="flex flex-col items-center gap-2.5 px-6 py-4 bg-black/60 border border-white/10 backdrop-blur-[2px]">
-        <div className="font-['Chakra_Petch'] text-white text-lg sm:text-2xl font-bold tracking-[0.35em] pl-[0.35em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          NEXCORE<span className="text-[#ff2e2e]">MC</span>
-        </div>
-        <div className="flex gap-[3px] p-1 bg-black/40" aria-hidden="true">
-          {Array.from({ length: segments }, (_, i) => (
-            <span
-              key={i}
-              className="w-2.5 h-3 sm:w-3 sm:h-3.5"
-              style={{
-                background: i < filled ? (i % 5 === 4 ? "#f472b6" : "#ff2e2e") : "rgba(255,255,255,0.1)",
-                boxShadow: i < filled ? "0 0 8px rgba(255,46,46,0.6)" : "none",
-              }}
+
+      <div className="nx-intro-ui absolute inset-0 flex items-center justify-center px-4 pointer-events-none [--color-white:#fff] [--color-zinc-300:#d4d4d8] [--color-zinc-400:#a1a1aa] [--color-zinc-500:#71717a]">
+        <div className="nx-intro-card relative w-[min(92vw,420px)] rounded-[28px] px-6 sm:px-7 pt-6 pb-6 text-center bg-[rgba(16,8,11,0.58)] border border-white/[0.09] backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,46,46,0.06)_inset]">
+          {/* top sheen */}
+          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true" />
+
+          {/* status pill */}
+          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] border ${pct >= 100 ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300" : "bg-[#ff2e2e]/10 border-[#ff2e2e]/25 text-[#ff8a8a]"}`}>
+            <span className="relative flex w-2 h-2">
+              <span className={`absolute inset-0 rounded-full animate-ping opacity-70 ${pct >= 100 ? "bg-emerald-400" : "bg-[#ff2e2e]"}`} />
+              <span className={`relative w-2 h-2 rounded-full ${pct >= 100 ? "bg-emerald-400" : "bg-[#ff2e2e]"}`} />
+            </span>
+            {pct >= 100 ? "CONNECTED" : "CONNECTING TO NEXCOREMC"}
+          </div>
+
+          {/* logo in a progress ring */}
+          <div className="relative mx-auto my-5 w-[176px] h-[176px]">
+            <div className="absolute inset-3 rounded-full bg-[#ff2e2e]/20 blur-2xl" aria-hidden="true" />
+            <svg viewBox="0 0 176 176" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden="true">
+              <defs>
+                <linearGradient id="nx-ring" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#ff2e2e" />
+                  <stop offset="60%" stopColor="#ff5c8a" />
+                  <stop offset="100%" stopColor="#f9a8d4" />
+                </linearGradient>
+              </defs>
+              <circle cx="88" cy="88" r={R} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="5" />
+              <circle
+                cx="88"
+                cy="88"
+                r={R}
+                fill="none"
+                stroke="url(#nx-ring)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeDasharray={circ}
+                strokeDashoffset={circ * (1 - pct / 100)}
+                style={{ filter: "drop-shadow(0 0 6px rgba(255,46,92,0.8))", transition: "stroke-dashoffset 120ms linear" }}
+              />
+            </svg>
+            {/* slow orbit of little blocks */}
+            <div className="nx-orbit absolute inset-0" aria-hidden="true">
+              <span className="absolute left-1/2 top-[2px] -translate-x-1/2 w-2 h-2 bg-[#f9a8d4] shadow-[0_0_8px_#f472b6]" />
+              <span className="absolute left-[6px] top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#ff2e2e] shadow-[0_0_8px_#ff2e2e]" />
+              <span className="absolute right-[10px] bottom-[22px] w-1.5 h-1.5 bg-white/80" />
+            </div>
+            <div className="absolute inset-[22px] rounded-full bg-[radial-gradient(circle_at_50%_40%,#2a0c12,#10070a_70%)] border border-white/[0.06] flex items-center justify-center overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="" width={112} height={92} className="nx-intro-logo w-[112px] h-auto drop-shadow-[0_6px_18px_rgba(255,46,46,0.55)]" />
+            </div>
+          </div>
+
+          <div className="font-['Chakra_Petch'] text-[30px] sm:text-[34px] leading-none font-bold tracking-tight text-white">
+            NexCore<span className="bg-gradient-to-r from-[#ff2e2e] to-[#ff7aa2] bg-clip-text text-transparent">MC</span>
+          </div>
+          <div className="mt-2 text-[13px] text-zinc-400 flex items-center justify-center gap-1.5">
+            #1 Survival experience with more features
+            <span className="inline-block w-2 h-2 rotate-45 bg-[#f472b6] shadow-[0_0_8px_#f472b6]" aria-hidden="true" />
+          </div>
+
+          <div className="mt-6 flex items-center justify-between gap-3 text-[12.5px]">
+            <span className="flex items-center gap-2 text-zinc-300 min-w-0">
+              <Radio className="w-4 h-4 text-[#ff5c8a] shrink-0 animate-pulse" />
+              <span className="truncate">{label}</span>
+            </span>
+            <span className="font-mono font-bold text-[#ff5c8a] tabular-nums">{pct}%</span>
+          </div>
+          <div className="mt-2.5 h-2 rounded-full bg-white/[0.07] overflow-hidden">
+            <div
+              className="nx-intro-bar relative h-full rounded-full bg-gradient-to-r from-[#b91c1c] via-[#ff2e2e] to-[#ff7aa2]"
+              style={{ width: `${Math.max(pct, 3)}%`, transition: "width 120ms linear" }}
             />
-          ))}
-        </div>
-        <div className="font-mono text-[11px] sm:text-xs text-zinc-300 tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-          {status} <span className="text-white tabular-nums">{pct}%</span>
+          </div>
+
+          <div className="mt-5 pt-5 border-t border-white/[0.07] flex flex-wrap justify-center gap-1.5 text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300">
+              <Gamepad2 className="w-3.5 h-3.5 text-[#ff5c8a]" /> Java & Bedrock
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300">
+              <MapPin className="w-3.5 h-3.5 text-[#ff5c8a]" /> Mumbai servers
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition-colors duration-500 ${
+                live ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300" : "bg-white/[0.04] border-white/[0.08] text-zinc-500"
+              }`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${live ? "bg-emerald-400 animate-pulse" : "bg-zinc-500"}`} />
+              {live ? `${server.onlinePlayers} online` : "Checking…"}
+            </span>
           </div>
         </div>
       </div>

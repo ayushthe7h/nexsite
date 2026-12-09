@@ -9,7 +9,7 @@ import { CountUp, JoinButtons, ThenNowSlider, Timeline, type Milestone } from "@
 export const metadata: Metadata = {
   title: "About NexCoreMC — Our Story & Team | Minecraft Network",
   description:
-    "How NexCoreMC went from an idea on 1 January 2026 to a launch on 1 September and one of the top-ranked servers on minecraft-mp.com — plus the team behind it.",
+    "How NexCoreMC went from an idea on 1 January 2026 to a launch on 1 September, a 1,100+ member Discord and one of the top-ranked servers on minecraft-mp.com — plus the team behind it.",
 };
 
 const JOURNEY: Milestone[] = [
@@ -37,7 +37,7 @@ const JOURNEY: Milestone[] = [
   {
     when: "Today",
     title: "Top of minecraft-mp",
-    text: "NexCoreMC ranks at the top of minecraft-mp.com, with a community of 100+ players and 135+ online at our peak.",
+    text: "NexCoreMC ranks at the top of minecraft-mp.com, with 1,100+ members on our Discord and 135+ players online at our peak.",
     highlight: true,
   },
 ];
@@ -85,7 +85,7 @@ export default function AboutPage() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff4545] via-[#ff6b8a] to-[#f9a8d4]">The top server by December.</span>
             </h1>
             <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">
-              NexCoreMC was built by a few friends who wanted a survival server worth playing. We launched on 1 September 2026 — today we rank at the top of minecraft-mp.com with a community of 100+ players.
+              NexCoreMC was built by a few friends who wanted a survival server worth playing. We launched on 1 September 2026 — today we rank at the top of minecraft-mp.com, with 1,100+ members in our Discord community.
             </p>
           </div>
           <div className="relative flex justify-center md:justify-end">
@@ -101,7 +101,7 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <Stat icon={<Rocket className="w-4 h-4" />} label="Launched" value={<>1 Sep</>} sub="2026" />
           <Stat icon={<Users className="w-4 h-4" />} label="Online at launch → now" value={<><CountUp to={42} /> → <CountUp to={135} suffix="+" /></>} sub="players at the same time" />
-          <Stat icon={<Sparkles className="w-4 h-4" />} label="Player community" value={<CountUp to={100} suffix="+" />} sub="and growing" />
+          <Stat icon={<Sparkles className="w-4 h-4" />} label="Discord community" value={<CountUp to={1100} suffix="+" />} sub="members and growing" />
           <Stat icon={<Trophy className="w-4 h-4" />} label="minecraft-mp.com" value={<>Top</>} sub="ranked server" />
         </div>
       </section>

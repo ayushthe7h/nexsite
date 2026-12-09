@@ -394,9 +394,8 @@ export default function AdminPanelPage() {
         {/* ---------------------------------------------------------- */}
         <aside className="hidden lg:flex flex-col h-[calc(100vh-8rem)] sticky top-32 pb-8">
           <div className="flex items-center gap-2.5 px-1 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-sm shrink-0">
-              N
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="NexCoreMC" width={36} height={36} className="w-9 h-9 object-contain shrink-0 drop-shadow-[0_0_10px_rgba(255,46,46,0.35)]" />
             <div className="min-w-0">
               <div className="text-white text-sm font-semibold truncate">NexCoreMC</div>
               <div className="text-zinc-500 text-[11px] truncate">Staff panel</div>
@@ -478,7 +477,8 @@ export default function AdminPanelPage() {
           {/* Mobile-only top bar (sidebar is lg+ only) */}
           <div className="flex lg:hidden items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-nx-brand flex items-center justify-center text-white font-bold text-xs">N</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="NexCoreMC" width={32} height={32} className="w-8 h-8 object-contain shrink-0 drop-shadow-[0_0_10px_rgba(255,46,46,0.35)]" />
               <span className="text-white text-sm font-semibold">Staff panel</span>
             </div>
             <button

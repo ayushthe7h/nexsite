@@ -426,9 +426,6 @@ html[data-theme="light"] .nb-portal {
 /* ============================================================
    First-visit intro (IntroLoader)
    ============================================================ */
-html.nx-intro-skip .nx-intro {
-  display: none;
-}
 html.nx-intro-active,
 html.nx-intro-active body {
   overflow: hidden;
@@ -436,7 +433,7 @@ html.nx-intro-active body {
 /* Failsafe: if the intro's script never runs, it still gets out of the
    way on its own. */
 .nx-intro {
-  animation: nx-intro-failsafe 0.4s ease 6s forwards;
+  animation: nx-intro-failsafe 0.4s ease 7s forwards;
 }
 @keyframes nx-intro-failsafe {
   to {

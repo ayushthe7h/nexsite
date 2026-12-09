@@ -65,7 +65,8 @@ export function PresenceSection({ draft, update }: SectionProps) {
         <Label>Preview</Label>
         <div className="flex items-center gap-3 p-4 rounded-xl bg-[#1E1F22] border border-white/[0.06]">
           <div className="relative">
-            <div className="w-10 h-10 rounded-full bg-[#5865F2] flex items-center justify-center text-white font-bold">N</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-contain bg-[#2B2D31]" />
             <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#23A55A] border-[3px] border-[#1E1F22]" />
           </div>
           <div className="min-w-0">

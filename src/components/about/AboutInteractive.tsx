@@ -23,7 +23,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   }, [inView, to, reduce]);
   return (
     <span ref={ref} className="tabular-nums">
-      {v}
+      {v.toLocaleString("en-IN")}
       {suffix}
     </span>
   );

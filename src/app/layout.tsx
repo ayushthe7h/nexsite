@@ -28,11 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark antialiased" suppressHydrationWarning>
       <head>
-        {/* Before first paint: re-apply the saved theme (ThemeToggle) and skip
-            the intro if it already played this session (IntroLoader). */}
+        {/* Re-apply the saved theme before first paint (see ThemeToggle). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var r=document.documentElement;if(localStorage.getItem("nexcore_theme")==="light"){r.dataset.theme="light";r.classList.remove("dark")}if(sessionStorage.getItem("nx_intro_seen")==="1"){r.classList.add("nx-intro-skip")}}catch(e){}`,
+            __html: `try{var r=document.documentElement;if(localStorage.getItem("nexcore_theme")==="light"){r.dataset.theme="light";r.classList.remove("dark")}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

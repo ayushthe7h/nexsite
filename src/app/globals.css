@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Styles for the pink light theme (html[data-theme="light"], set by ThemeToggle). */
+@custom-variant nxlight (&:where([data-theme="light"] *));
 
 @theme {
   --color-base-bg: #09090b;
@@ -527,4 +529,21 @@ html.nx-intro-active body {
 }
 @media (prefers-reduced-motion: reduce) {
   .nx-intro-card, .nx-orbit, .nx-intro-logo, .nx-intro-bar::after { animation: none; }
+}
+
+/* Instagram footer button: brand gradient on hover */
+.nx-insta {
+  position: relative;
+  overflow: hidden;
+}
+.nx-insta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.nx-insta:hover::before {
+  opacity: 1;
 }

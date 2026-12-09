@@ -34,6 +34,11 @@ const C = {
   torii: "#dc2626",
   toriiDark: "#1f1315",
   chunks: ["#2a0a0f", "#3b0d14", "#5c1019", "#7f1d1d", "#1c1117", "#2b1622"],
+  // pink light theme: a pastel sakura chunk map
+  stoneLight: ["#b9b0b6", "#c4bcc1", "#aea5ab", "#cbc3c8"],
+  bedrockLight: ["#7a6f76", "#857a81"],
+  dirtLight: ["#8a5a3c", "#7d5134", "#966447"],
+  chunksLight: ["#ffe4ef", "#fbcfe0", "#f9b4cc", "#fde2ec", "#fff0f6", "#f5c6d8"],
 };
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -54,6 +59,7 @@ export function IntroLoader() {
     const root = document.documentElement;
     root.classList.add("nx-intro-active");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const light = root.dataset.theme === "light";
 
     let done = false;
     const finish = () => {
@@ -104,7 +110,8 @@ export function IntroLoader() {
         const a = (Math.atan2(dy, dx) + Math.PI) / (Math.PI * 2);
         const at = (d * 0.85 + ((a + d * 2.2) % 1) * 0.12 + Math.random() * 0.05) * 1100;
         const r = Math.random();
-        const color = r < 0.025 ? "#f472b6" : d < 0.2 ? pick(C.chunks.slice(2, 4)) : pick(C.chunks);
+        const pal = light ? C.chunksLight : C.chunks;
+        const color = r < 0.025 ? (light ? "#ec4899" : "#f472b6") : d < 0.2 ? pick(pal.slice(2, 4)) : pick(pal);
         chunks.push({ x: x * cs, y: y * cs, at, color });
       }
     }
@@ -133,10 +140,10 @@ export function IntroLoader() {
         const y = sy + r * B;
         const fromBottom = rows - 1 - r;
         let color: string;
-        if (r === rows - 1) color = pick(C.bedrock);
-        else if (r === 0) color = Math.random() < 0.1 ? pick(C.grassSakura) : pick(C.grass);
-        else if (r <= 3) color = pick(C.dirt);
-        else color = Math.random() < 0.03 ? pick(C.ore) : pick(C.stone);
+        if (r === rows - 1) color = pick(light ? C.bedrockLight : C.bedrock);
+        else if (r === 0) color = Math.random() < (light ? 0.25 : 0.1) ? pick(C.grassSakura) : pick(C.grass);
+        else if (r <= 3) color = pick(light ? C.dirtLight : C.dirt);
+        else color = Math.random() < 0.03 ? pick(C.ore) : pick(light ? C.stoneLight : C.stone);
         blocks.push({ x: c * B, y, color, at: 900 + sweep + fromBottom * 28 + Math.random() * 60 });
       }
     }
@@ -214,7 +221,7 @@ export function IntroLoader() {
 
     function scene(t: number) {
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#09090b";
+      ctx.fillStyle = light ? "#fff5f8" : "#09090b";
       ctx.fillRect(0, 0, W, H);
 
       // chunk map, fading back once the terrain starts
@@ -231,14 +238,20 @@ export function IntroLoader() {
       const skyA = Math.min(1, Math.max(0, (t - 700) / 900));
       if (skyA > 0) {
         const g = ctx.createLinearGradient(0, 0, 0, groundTop);
-        g.addColorStop(0, `rgba(9,9,11,${0.85 * skyA})`);
-        g.addColorStop(1, `rgba(42,10,16,${0.75 * skyA})`);
+        if (light) {
+          // soft sakura daytime sky
+          g.addColorStop(0, `rgba(255,240,246,${0.9 * skyA})`);
+          g.addColorStop(1, `rgba(255,205,225,${0.82 * skyA})`);
+        } else {
+          g.addColorStop(0, `rgba(9,9,11,${0.85 * skyA})`);
+          g.addColorStop(1, `rgba(42,10,16,${0.75 * skyA})`);
+        }
         ctx.globalAlpha = 1;
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
         for (const s of stars) {
           ctx.globalAlpha = skyA * (0.35 + 0.45 * Math.sin(t / 300 + s.tw) ** 2);
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = light ? "#f472b6" : "#ffffff";
           ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
         }
       }
@@ -248,8 +261,8 @@ export function IntroLoader() {
       if (glowA > 0) {
         const r = Math.min(W, H) * 0.42;
         const g = ctx.createRadialGradient(W / 2, logoCY, 0, W / 2, logoCY, r);
-        g.addColorStop(0, `rgba(255,46,46,${0.3 * glowA})`);
-        g.addColorStop(1, "rgba(255,46,46,0)");
+        g.addColorStop(0, light ? `rgba(236,72,153,${0.25 * glowA})` : `rgba(255,46,46,${0.3 * glowA})`);
+        g.addColorStop(1, light ? "rgba(236,72,153,0)" : "rgba(255,46,46,0)");
         ctx.globalAlpha = 1;
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
@@ -377,7 +390,7 @@ export function IntroLoader() {
 
   return (
     <div
-      className={`nx-intro fixed inset-0 z-[200] bg-[#09090b] cursor-pointer select-none ${leaving ? "nx-intro-leaving" : ""}`}
+      className={`nx-intro fixed inset-0 z-[200] bg-[#09090b] nxlight:bg-[#fff5f8] cursor-pointer select-none ${leaving ? "nx-intro-leaving" : ""}`}
       onClick={() => skipRef.current()}
       role="status"
       aria-live="polite"
@@ -385,23 +398,29 @@ export function IntroLoader() {
     >
       <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
 
-      <div className="nx-intro-ui absolute inset-0 flex items-center justify-center px-4 pointer-events-none [--color-white:#fff] [--color-zinc-300:#d4d4d8] [--color-zinc-400:#a1a1aa] [--color-zinc-500:#71717a]">
-        <div className="nx-intro-card relative w-[min(92vw,420px)] rounded-[28px] px-6 sm:px-7 pt-6 pb-6 text-center bg-[rgba(16,8,11,0.58)] border border-white/[0.09] backdrop-blur-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,46,46,0.06)_inset]">
+      <div className="nx-intro-ui absolute inset-0 flex items-center justify-center px-4 pointer-events-none">
+        <div className="nx-intro-card relative w-[min(92vw,420px)] rounded-[28px] px-6 sm:px-7 pt-6 pb-6 text-center backdrop-blur-xl bg-[rgba(16,8,11,0.58)] border border-[rgba(255,255,255,0.09)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] nxlight:bg-[rgba(255,255,255,0.72)] nxlight:border-[rgba(236,72,153,0.18)] nxlight:shadow-[0_30px_80px_-24px_rgba(190,24,93,0.35)]">
           {/* top sheen */}
-          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(255,255,255,0.25)] to-transparent nxlight:via-[rgba(255,255,255,0.9)]" aria-hidden="true" />
 
           {/* status pill */}
-          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] border ${pct >= 100 ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300" : "bg-[#ff2e2e]/10 border-[#ff2e2e]/25 text-[#ff8a8a]"}`}>
+          <div
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] border ${
+              pct >= 100
+                ? "bg-[rgba(16,185,129,0.1)] border-[rgba(52,211,153,0.25)] text-[#6ee7b7] nxlight:text-[#047857] nxlight:bg-[#ecfdf5]"
+                : "bg-[rgba(255,46,46,0.1)] border-[rgba(255,46,46,0.25)] text-[#ff8a8a] nxlight:bg-[#ffe4ef] nxlight:border-[rgba(236,72,153,0.25)] nxlight:text-[#be185d]"
+            }`}
+          >
             <span className="relative flex w-2 h-2">
-              <span className={`absolute inset-0 rounded-full animate-ping opacity-70 ${pct >= 100 ? "bg-emerald-400" : "bg-[#ff2e2e]"}`} />
-              <span className={`relative w-2 h-2 rounded-full ${pct >= 100 ? "bg-emerald-400" : "bg-[#ff2e2e]"}`} />
+              <span className={`absolute inset-0 rounded-full animate-ping opacity-70 ${pct >= 100 ? "bg-[#34d399]" : "bg-[#ff2e2e] nxlight:bg-[#ec4899]"}`} />
+              <span className={`relative w-2 h-2 rounded-full ${pct >= 100 ? "bg-[#34d399]" : "bg-[#ff2e2e] nxlight:bg-[#ec4899]"}`} />
             </span>
             {pct >= 100 ? "CONNECTED" : "CONNECTING TO NEXCOREMC"}
           </div>
 
           {/* logo in a progress ring */}
           <div className="relative mx-auto my-5 w-[176px] h-[176px]">
-            <div className="absolute inset-3 rounded-full bg-[#ff2e2e]/20 blur-2xl" aria-hidden="true" />
+            <div className="absolute inset-3 rounded-full bg-[rgba(255,46,46,0.2)] nxlight:bg-[rgba(236,72,153,0.22)] blur-2xl" aria-hidden="true" />
             <svg viewBox="0 0 176 176" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden="true">
               <defs>
                 <linearGradient id="nx-ring" x1="0" y1="0" x2="1" y2="1">
@@ -410,7 +429,7 @@ export function IntroLoader() {
                   <stop offset="100%" stopColor="#f9a8d4" />
                 </linearGradient>
               </defs>
-              <circle cx="88" cy="88" r={R} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="5" />
+              <circle cx="88" cy="88" r={R} fill="none" strokeWidth="5" className="stroke-[rgba(255,255,255,0.07)] nxlight:stroke-[rgba(190,24,93,0.1)]" />
               <circle
                 cx="88"
                 cy="88"
@@ -426,57 +445,64 @@ export function IntroLoader() {
             </svg>
             {/* slow orbit of little blocks */}
             <div className="nx-orbit absolute inset-0" aria-hidden="true">
-              <span className="absolute left-1/2 top-[2px] -translate-x-1/2 w-2 h-2 bg-[#f9a8d4] shadow-[0_0_8px_#f472b6]" />
+              <span className="absolute left-1/2 top-[2px] -translate-x-1/2 w-2 h-2 bg-[#f9a8d4] nxlight:bg-[#ec4899] shadow-[0_0_8px_#f472b6]" />
               <span className="absolute left-[6px] top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#ff2e2e] shadow-[0_0_8px_#ff2e2e]" />
-              <span className="absolute right-[10px] bottom-[22px] w-1.5 h-1.5 bg-white/80" />
+              <span className="absolute right-[10px] bottom-[22px] w-1.5 h-1.5 bg-[rgba(255,255,255,0.8)] nxlight:bg-[#f9a8d4]" />
             </div>
-            <div className="absolute inset-[22px] rounded-full bg-[radial-gradient(circle_at_50%_40%,#2a0c12,#10070a_70%)] border border-white/[0.06] flex items-center justify-center overflow-hidden">
+            <div className="absolute inset-[22px] rounded-full flex items-center justify-center overflow-hidden border bg-[radial-gradient(circle_at_50%_40%,#2a0c12,#10070a_70%)] border-[rgba(255,255,255,0.06)] nxlight:bg-[radial-gradient(circle_at_50%_40%,#ffffff,#ffe4ef_75%)] nxlight:border-[rgba(236,72,153,0.15)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.png" alt="" width={112} height={92} className="nx-intro-logo w-[112px] h-auto drop-shadow-[0_6px_18px_rgba(255,46,46,0.55)]" />
             </div>
           </div>
 
-          <div className="font-['Chakra_Petch'] text-[30px] sm:text-[34px] leading-none font-bold tracking-tight text-white">
-            NexCore<span className="bg-gradient-to-r from-[#ff2e2e] to-[#ff7aa2] bg-clip-text text-transparent">MC</span>
+          <div className="font-['Chakra_Petch'] text-[30px] sm:text-[34px] leading-none font-bold tracking-tight text-[#ffffff] nxlight:text-[#1f1720]">
+            NexCore<span className="bg-gradient-to-r from-[#ff2e2e] to-[#ff7aa2] nxlight:from-[#e11d48] nxlight:to-[#ec4899] bg-clip-text text-transparent">MC</span>
           </div>
-          <div className="mt-2 text-[13px] text-zinc-400 flex items-center justify-center gap-1.5">
+          <div className="mt-2 text-[13px] text-[#a1a1aa] nxlight:text-[#6b5d66] flex items-center justify-center gap-1.5">
             #1 Survival experience with more features
             <span className="inline-block w-2 h-2 rotate-45 bg-[#f472b6] shadow-[0_0_8px_#f472b6]" aria-hidden="true" />
           </div>
 
           <div className="mt-6 flex items-center justify-between gap-3 text-[12.5px]">
-            <span className="flex items-center gap-2 text-zinc-300 min-w-0">
-              <Radio className="w-4 h-4 text-[#ff5c8a] shrink-0 animate-pulse" />
+            <span className="flex items-center gap-2 text-[#d4d4d8] nxlight:text-[#3f3238] min-w-0">
+              <Radio className="w-4 h-4 text-[#ff5c8a] nxlight:text-[#db2777] shrink-0 animate-pulse" />
               <span className="truncate">{label}</span>
             </span>
-            <span className="font-mono font-bold text-[#ff5c8a] tabular-nums">{pct}%</span>
+            <span className="font-mono font-bold text-[#ff5c8a] nxlight:text-[#db2777] tabular-nums">{pct}%</span>
           </div>
-          <div className="mt-2.5 h-2 rounded-full bg-white/[0.07] overflow-hidden">
+          <div className="mt-2.5 h-2 rounded-full bg-[rgba(255,255,255,0.07)] nxlight:bg-[rgba(190,24,93,0.1)] overflow-hidden">
             <div
-              className="nx-intro-bar relative h-full rounded-full bg-gradient-to-r from-[#b91c1c] via-[#ff2e2e] to-[#ff7aa2]"
+              className="nx-intro-bar relative h-full rounded-full bg-gradient-to-r from-[#b91c1c] via-[#ff2e2e] to-[#ff7aa2] nxlight:from-[#e11d48] nxlight:via-[#ec4899] nxlight:to-[#f9a8d4]"
               style={{ width: `${Math.max(pct, 3)}%`, transition: "width 120ms linear" }}
             />
           </div>
 
-          <div className="mt-5 pt-5 border-t border-white/[0.07] flex flex-wrap justify-center gap-1.5 text-[11px] font-medium">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300">
-              <Gamepad2 className="w-3.5 h-3.5 text-[#ff5c8a]" /> Java & Bedrock
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300">
-              <MapPin className="w-3.5 h-3.5 text-[#ff5c8a]" /> Mumbai servers
-            </span>
+          <div className="mt-5 pt-5 border-t border-[rgba(255,255,255,0.07)] nxlight:border-[rgba(190,24,93,0.1)] flex flex-wrap justify-center gap-1.5 text-[11px] font-medium">
+            {[
+              { icon: <Gamepad2 className="w-3.5 h-3.5 text-[#ff5c8a] nxlight:text-[#db2777]" />, text: "Java & Bedrock" },
+              { icon: <MapPin className="w-3.5 h-3.5 text-[#ff5c8a] nxlight:text-[#db2777]" />, text: "Mumbai servers" },
+            ].map((chip) => (
+              <span
+                key={chip.text}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border bg-[rgba(255,255,255,0.04)] border-[rgba(255,255,255,0.08)] text-[#d4d4d8] nxlight:bg-[#ffffff] nxlight:border-[rgba(236,72,153,0.18)] nxlight:text-[#4a3b44]"
+              >
+                {chip.icon} {chip.text}
+              </span>
+            ))}
             <span
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition-colors duration-500 ${
-                live ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300" : "bg-white/[0.04] border-white/[0.08] text-zinc-500"
+                live
+                  ? "bg-[rgba(16,185,129,0.1)] border-[rgba(52,211,153,0.25)] text-[#6ee7b7] nxlight:bg-[#ecfdf5] nxlight:text-[#047857]"
+                  : "bg-[rgba(255,255,255,0.04)] border-[rgba(255,255,255,0.08)] text-[#71717a] nxlight:bg-[#ffffff] nxlight:text-[#9a8a93]"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${live ? "bg-emerald-400 animate-pulse" : "bg-zinc-500"}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${live ? "bg-[#34d399] animate-pulse" : "bg-[#71717a]"}`} />
               {live ? `${server.onlinePlayers} online` : "Checking…"}
             </span>
           </div>
         </div>
       </div>
-      <div className="nx-intro-ui absolute bottom-3 inset-x-0 text-center text-[10px] text-white/40 pointer-events-none">Click anywhere to skip</div>
+      <div className="nx-intro-ui absolute bottom-3 inset-x-0 text-center text-[10px] text-[rgba(255,255,255,0.4)] nxlight:text-[rgba(31,23,32,0.4)] pointer-events-none">Click anywhere to skip</div>
     </div>
   );
 }

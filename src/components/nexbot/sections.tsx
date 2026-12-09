@@ -258,7 +258,7 @@ export function LevelingSection({ draft, update }: SectionProps) {
       </Field>
       <div className="rounded-xl bg-[#1E1F22] border border-white/[0.06] p-4">
         <div className="text-[11px] text-zinc-500 mb-1.5">Preview</div>
-        <DiscordMarkdown text={l.message.replaceAll("{mention}", "@Ayush").replaceAll("{user}", "Ayush").replaceAll("{level}", "50")} />
+        <DiscordMarkdown text={(l.message ?? "").replaceAll("{mention}", "@Ayush").replaceAll("{user}", "Ayush").replaceAll("{level}", "50")} />
       </div>
 
       <div>
@@ -372,7 +372,8 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function MarkdownEditor({ label, value, onChange, rows }: { label: string; value: string; onChange: (v: string) => void; rows: number }) {
+function MarkdownEditor({ label, value: rawValue, onChange, rows }: { label: string; value: string; onChange: (v: string) => void; rows: number }) {
+  const value = rawValue ?? "";
   return (
     <div>
       <Label hint="Discord markdown: **bold**, *italic*, __underline__, `code`, # headings, > quotes">{label}</Label>

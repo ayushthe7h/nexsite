@@ -49,7 +49,7 @@ export function Navbar() {
     { label: "Home", href: "/" },
     { label: "Features", href: "/features" },
     { label: "Store", href: "/store", badge: settings.storeOpen ? undefined : "Closed" },
-    { label: "Team", href: "/staff" },
+    { label: "About", href: "/about" },
     { label: "Apply", href: "/apply", badge: settings.staffApplicationsOpen ? undefined : "Closed" },
   ];
 

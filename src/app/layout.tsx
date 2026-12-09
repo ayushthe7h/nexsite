@@ -3,6 +3,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ToastProvider } from "@/components/landing/ToastContext";
+import { IntroLoader } from "@/components/landing/IntroLoader";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 
@@ -27,10 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark antialiased" suppressHydrationWarning>
       <head>
-        {/* Re-apply the saved theme before first paint (see ThemeToggle). */}
+        {/* Before first paint: re-apply the saved theme (ThemeToggle) and skip
+            the intro if it already played this session (IntroLoader). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("nexcore_theme")==="light"){var r=document.documentElement;r.dataset.theme="light";r.classList.remove("dark")}}catch(e){}`,
+            __html: `try{var r=document.documentElement;if(localStorage.getItem("nexcore_theme")==="light"){r.dataset.theme="light";r.classList.remove("dark")}if(sessionStorage.getItem("nx_intro_seen")==="1"){r.classList.add("nx-intro-skip")}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +43,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-nx-page text-nx-ink selection:bg-nx-brand/30 selection:text-white flex flex-col font-sans">
+        <IntroLoader />
         <SmoothScrollProvider>
           <TooltipProvider delay={150}>
             <ToastProvider>

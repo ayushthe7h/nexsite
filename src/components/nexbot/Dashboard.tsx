@@ -37,7 +37,7 @@ import {
   WelcomeSection,
   type SectionProps,
 } from "./sections";
-import type { NexBotConfig } from "./types";
+import { normalizeConfig, type NexBotConfig } from "./types";
 
 type Key = keyof NexBotConfig;
 
@@ -78,7 +78,7 @@ export function Dashboard({ onLogout, toast }: { onLogout: () => void; toast: (t
   const loadConfig = useCallback(async () => {
     setLoadError(null);
     try {
-      const cfg = await api<NexBotConfig>("/config");
+      const cfg = normalizeConfig(await api<unknown>("/config"));
       setSaved(cfg);
       setDraft(cfg);
     } catch (err) {
@@ -111,7 +111,7 @@ export function Dashboard({ onLogout, toast }: { onLogout: () => void; toast: (t
     const body: NexBotConfig = { ...saved };
     for (const k of def.keys) (body as unknown as Record<string, unknown>)[k] = draft[k];
     try {
-      const updated = await api<NexBotConfig>("/config", { method: "PUT", body });
+      const updated = normalizeConfig(await api<unknown>("/config", { method: "PUT", body }));
       setSaved(updated);
       // Take the server's version of this section; keep pending edits elsewhere.
       setDraft((d) => {
@@ -250,7 +250,9 @@ export function Dashboard({ onLogout, toast }: { onLogout: () => void; toast: (t
                 dirty={dirtyIds.has(current.id)}
                 onSave={() => saveSection(current)}
               >
-                <current.Component draft={draft} update={update} />
+                <SectionErrorBoundary key={current.id} name={current.label}>
+                  <current.Component draft={draft} update={update} />
+                </SectionErrorBoundary>
               </SectionCard>
             ) : null}
           </motion.div>
@@ -258,6 +260,28 @@ export function Dashboard({ onLogout, toast }: { onLogout: () => void; toast: (t
       </main>
     </div>
   );
+}
+
+// If a section ever hits data it can't render, show a message inside that
+// section instead of blanking the whole page.
+class SectionErrorBoundary extends React.Component<{ name: string; children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(err: unknown) {
+    console.error(`[nexbot] ${this.props.name} section crashed:`, err);
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="p-6 rounded-xl bg-[#FF4444]/10 border border-[#FF4444]/25 text-sm text-[#FF9A9A]">
+          The {this.props.name} section couldn&apos;t display the bot&apos;s current settings. Other sections still work — send a screenshot of the browser console to fix this one.
+        </div>
+      );
+    }
+    return this.props.children;
+  }
 }
 
 function ConfigLoading({ error, onRetry }: { error: string | null; onRetry: () => void }) {

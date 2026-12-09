@@ -422,3 +422,71 @@ html[data-theme="light"] .nb-portal {
   border-color: rgba(8, 145, 178, 0.35);
   background-color: rgba(0, 210, 255, 0.08);
 }
+
+/* ============================================================
+   First-visit intro (IntroLoader)
+   ============================================================ */
+html.nx-intro-skip .nx-intro {
+  display: none;
+}
+html.nx-intro-active,
+html.nx-intro-active body {
+  overflow: hidden;
+}
+/* Failsafe: if the intro's script never runs, it still gets out of the
+   way on its own. */
+.nx-intro {
+  animation: nx-intro-failsafe 0.4s ease 6s forwards;
+}
+@keyframes nx-intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+/* While the blocks fall, let the site show through behind them. */
+.nx-intro.nx-intro-leaving {
+  background: transparent;
+  pointer-events: none;
+}
+.nx-intro-ui {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.nx-intro-leaving .nx-intro-ui {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ============================================================
+   About page scenery
+   ============================================================ */
+.nx-petal {
+  animation-name: nx-petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes nx-petal-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(30px, 30vh) rotate(90deg); }
+  50% { transform: translate(-10px, 60vh) rotate(180deg); }
+  75% { transform: translate(40px, 90vh) rotate(270deg); }
+  100% { transform: translate(10px, 130vh) rotate(360deg); }
+}
+.nx-twinkle {
+  animation: nx-twinkle 3s ease-in-out infinite;
+}
+@keyframes nx-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+.nx-float {
+  animation: nx-float 6s ease-in-out infinite;
+}
+@keyframes nx-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-petal, .nx-twinkle, .nx-float { animation: none; }
+}

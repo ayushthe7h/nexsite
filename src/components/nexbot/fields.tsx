@@ -54,7 +54,7 @@ export function TextInput({
   return (
     <input
       type={type}
-      value={value}
+      value={value ?? ""}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       spellCheck={false}
@@ -80,7 +80,7 @@ export function NumberInput({ value, onChange, min, placeholder }: { value: numb
 export function TextArea({ value, onChange, rows = 6, placeholder }: { value: string; onChange: (v: string) => void; rows?: number; placeholder?: string }) {
   return (
     <textarea
-      value={value}
+      value={value ?? ""}
       onChange={(e) => onChange(e.target.value)}
       rows={rows}
       placeholder={placeholder}
@@ -142,7 +142,8 @@ export function Toggle({ on, onChange, label, description }: { on: boolean; onCh
 }
 
 // URL input with a live preview of the image.
-export function ImageUrlField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+export function ImageUrlField({ label, value: rawValue, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const value = rawValue ?? "";
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [value]);
   return (
@@ -184,7 +185,8 @@ export function VideoUrlField({ label, value, onChange }: { label: string; value
 }
 
 // Chip list of role IDs: type an ID, press Enter or comma.
-export function TagInput({ values, onChange }: { values: string[]; onChange: (v: string[]) => void }) {
+export function TagInput({ values: rawValues, onChange }: { values: string[]; onChange: (v: string[]) => void }) {
+  const values = Array.isArray(rawValues) ? rawValues : [];
   const [draft, setDraft] = useState("");
   const [warn, setWarn] = useState("");
   const add = (raw: string) => {
@@ -254,7 +256,7 @@ export function TagInput({ values, onChange }: { values: string[]; onChange: (v:
 // underline, strike, inline code, headings, block quotes, lists). Builds
 // React elements - never injects raw HTML.
 export function DiscordMarkdown({ text }: { text: string }) {
-  const lines = text.split("\n");
+  const lines = (text ?? "").split("\n");
   return (
     <div className="text-[13.5px] leading-relaxed text-zinc-200 break-words">
       {lines.map((line, i) => {

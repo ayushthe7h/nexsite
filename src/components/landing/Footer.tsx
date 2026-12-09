@@ -80,8 +80,8 @@ export function Footer() {
                 <span className="rounded-full text-[10px] font-medium px-1.5 py-0.5 bg-nx-brand/15 text-nx-brand-2">Closed</span>
               )}
             </Link>
-            <Link href="/staff" className="hover:text-white transition-colors">
-              Meet the team
+            <Link href="/about" className="hover:text-white transition-colors">
+              About us
             </Link>
             <Link href="/apply" className="hover:text-white transition-colors flex items-center gap-1.5">
               <span>Apply for staff</span>

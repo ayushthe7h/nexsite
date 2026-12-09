@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Copy, Check, ExternalLink, ShieldCheck } from "lucide-react";
+import { Copy, Check, ExternalLink, ShieldCheck, Bot } from "lucide-react";
 import { useToastNotification } from "./ToastContext";
 import { useSiteSettings } from "@/components/providers/SiteSettingsContext";
 
@@ -140,6 +140,13 @@ export function Footer() {
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Are you staff?</span>
+            </Link>
+            <Link
+              href="/nexbot"
+              className="nb-portal group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#00D2FF]/25 bg-[#00D2FF]/[0.06] text-[#4FD8F5] hover:text-white hover:border-[#00D2FF]/60 hover:shadow-[0_0_18px_rgba(0,210,255,0.35)] transition-all"
+            >
+              <Bot className="w-3.5 h-3.5 transition-transform group-hover:-rotate-12" />
+              <span>Wanna Access nexBot?</span>
             </Link>
           </div>
           <div className="text-center md:text-right max-w-md text-[11px] leading-relaxed font-mono">

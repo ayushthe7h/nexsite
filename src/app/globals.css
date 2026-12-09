@@ -356,3 +356,69 @@ html.theme-transition * {
     transition: none !important;
   }
 }
+
+/* ============================================================
+   NexBot control panel (/nexbot)
+   ------------------------------------------------------------
+   The panel uses the bot's own branding (cyan / blurple on Discord
+   dark) and stays dark even when the site is on the pink light
+   theme, so the light-theme colour swaps are undone inside it.
+   ============================================================ */
+.nexbot-scope {
+  color-scheme: dark;
+  color: #f4f4f6;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+}
+
+.nb-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 30%, transparent 75%);
+}
+
+/* Rotating gradient ring around the unlock card. */
+@property --nb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.nb-glow-border {
+  background: conic-gradient(from var(--nb-angle), #00d2ff, #5865f2, #9b59b6, #00d2ff00 55%, #00d2ff);
+  animation: nb-spin 6s linear infinite;
+  box-shadow: 0 0 60px -10px rgba(0, 210, 255, 0.35);
+}
+@keyframes nb-spin {
+  to {
+    --nb-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-glow-border {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-theme="light"] .nb-portal {
+  color: #0e7490;
+  border-color: rgba(8, 145, 178, 0.35);
+  background-color: rgba(0, 210, 255, 0.08);
+}
